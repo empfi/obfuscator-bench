@@ -96,7 +96,7 @@ function Chart({ entries, max, onOpen }: ListProps) {
       <div className="bm-logos" aria-hidden="true">
         {entries.map((e, i) => (
           <div key={e.id} style={vars({ "--i": i })}>
-            <FamilyLogo className="bm-logo" src={logoFor(e)} size={24} />
+            <FamilyLogo className="bm-logo" src={logoFor(e)} size={24} name={e.name} color={colorFor(e)} />
           </div>
         ))}
       </div>
@@ -127,7 +127,7 @@ function Leaderboard({ entries, max, onOpen }: ListProps) {
           >
             <span className="bm-rank">{i + 1}</span>
             <span className="bm-name">
-              <FamilyLogo className="bm-logo" src={logoFor(e)} size={24} />
+              <FamilyLogo className="bm-logo" src={logoFor(e)} size={24} name={e.name} color={colorFor(e)} />
               <span>{e.name}</span>
               {e.version && <small>{e.version}</small>}
             </span>

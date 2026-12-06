@@ -190,3 +190,5 @@
   .cat-grid > li:first-child .cat-card h3 { font-size: 2.5rem; }
   .cat-grid > li:first-child .cat-card p { font-size: 1.15rem; max-width: 34ch; }
 }
+
+.fl-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; color: #0c0d10; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }

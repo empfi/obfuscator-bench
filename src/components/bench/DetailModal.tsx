@@ -78,7 +78,7 @@ export function DetailModal({ entry, onClose }: DetailModalProps) {
           <X size={16} aria-hidden="true" />
         </button>
         <div className="bm-mhead">
-          <FamilyLogo className="bm-mlogo" src={logo} size={56} />
+          <FamilyLogo className="bm-mlogo" src={logo} size={56} name={entry.name} color={colorFor(entry)} />
           <div className="bm-mtitle">
             <h3 id="bm-modal-title">
               {entry.name}

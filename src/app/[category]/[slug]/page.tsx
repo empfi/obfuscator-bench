@@ -89,7 +89,7 @@ export default async function ObfuscatorPage({ params }: PageProps) {
           <Link href={`/${cat.id}`}>{cat.name}</Link> / {entry.name}
         </p>
         <div className="entry-head">
-          <FamilyLogo className="bm-mlogo" src={logo} size={72} />
+          <FamilyLogo className="bm-mlogo" src={logo} size={72} name={entry.name} color={colorFor(entry)} />
           <div>
             <h1 className="entry-title">
               {entry.name}

@@ -9,7 +9,7 @@ import { PLATFORM_COLORS, PlatformLogo } from "@/components/ui/PlatformLogo";
 import { Faq } from "@/components/seo/Faq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBench } from "@/data/bench-source";
-import { METHOD_STEPS, entriesFor, entryLabel, logoFor } from "@/data/benchmarks";
+import { METHOD_STEPS, colorFor, entriesFor, entryLabel, logoFor } from "@/data/benchmarks";
 import { CATEGORIES } from "@/data/categories";
 import { homeFaq } from "@/data/faq";
 import { SITE } from "@/lib/site";
@@ -56,7 +56,7 @@ export default async function HomePage() {
                   <span className="cat-foot">
                     {top ? (
                       <>
-                        <FamilyLogo className="cat-leader-logo" src={logoFor(top)} size={20} />
+                        <FamilyLogo className="cat-leader-logo" src={logoFor(top)} size={20} name={top.name} color={colorFor(top)} />
                         <span>Leader: {entryLabel(top)} · {top.score}</span>
                       </>
                     ) : (
