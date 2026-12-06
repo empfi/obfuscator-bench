@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const PAD = 40;
-const BULGE = 9;
+const BULGE = 14;
 const REACH = 130;
 const SIGMA = 120;
 
@@ -44,11 +44,19 @@ function buildOutline(w: number, h: number, r: number): Outline {
   return o;
 }
 
-function shape(o: Outline, px: number, py: number, amp: number) {
+type Box = { left: number; top: number; right: number; bottom: number };
+
+function shape(o: Outline, px: number, py: number, amp: number, ox: number, oy: number, others: Box[]) {
   const pts: string[] = [];
   for (let i = 0; i < o.x.length; i++) {
     const d = Math.hypot(o.x[i] - px, o.y[i] - py);
-    const k = amp * Math.exp(-((d / SIGMA) ** 2));
+    let room = Infinity;
+    for (const b of others) {
+      const gx = Math.max(b.left - (ox + o.x[i]), 0, ox + o.x[i] - b.right);
+      const gy = Math.max(b.top - (oy + o.y[i]), 0, oy + o.y[i] - b.bottom);
+      room = Math.min(room, Math.hypot(gx, gy));
+    }
+    const k = Math.min(amp * Math.exp(-((d / SIGMA) ** 2)), Math.max(0, (room - 3) / 2));
     pts.push(`${(o.x[i] + o.nx[i] * k + PAD).toFixed(1)}px ${(o.y[i] + o.ny[i] * k + PAD).toFixed(1)}px`);
   }
   return `polygon(${pts.join(",")})`;
@@ -81,11 +89,12 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
         const outlines = new Map<string, Outline>();
 
         const paint = () => {
+          const boxes = items.map((c) => c.getBoundingClientRect());
           pos.x += (target.x - pos.x) * 0.14;
           pos.y += (target.y - pos.y) * 0.14;
           strength += ((lit ? 1 : 0) - strength) * 0.1;
-          for (const card of items) {
-            const r = card.getBoundingClientRect();
+          items.forEach((card, ci) => {
+            const r = boxes[ci];
             const w = card.offsetWidth;
             const h = card.offsetHeight;
             const key = `${w}x${h}`;
@@ -97,9 +106,9 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
             card.style.setProperty("--mx", `${px}px`);
             card.style.setProperty("--my", `${py}px`);
             const amp = BULGE * strength * Math.max(0, 1 - Math.abs(edge) / REACH);
-            card.style.setProperty("--shape", amp < 0.05 ? "" : shape(o, px, py, amp));
+            card.style.setProperty("--shape", amp < 0.05 ? "" : shape(o, px, py, amp, r.left, r.top, boxes.filter((_, j) => j !== ci)));
             if (amp < 0.05) card.style.removeProperty("--shape");
-          }
+          });
           if (!lit && strength < 0.003) {
             for (const card of items) card.style.removeProperty("--shape");
             gsap.ticker.remove(paint);
