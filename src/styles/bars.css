@@ -50,7 +50,7 @@
   .asc canvas { opacity: .55; -webkit-mask-image: linear-gradient(to right, transparent 55%, rgba(0,0,0,.6) 80%, #000); mask-image: linear-gradient(to right, transparent 55%, rgba(0,0,0,.6) 80%, #000); }
 }
 
-.mk-bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.mk-bento { border: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 .mk-bento-card { position: relative; grid-column: span 3; display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, .09); border-radius: 22px; background: radial-gradient(120% 80% at 100% 0%, rgba(205, 205, 205, .07), transparent 60%), var(--bg-card); overflow: hidden; }
 .mk-bento-card.is-0, .mk-bento-card.is-3 { grid-column: span 3; }
 .mk-bento-card.is-1 { grid-column: span 3; }
