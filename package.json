@@ -32,5 +32,8 @@
     "picomatch": "^4.0.7",
     "typescript": "^5",
     "wrangler": "^4.171.0"
-  }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Open obfuscator benchmarks for Roblox, Luau and Lua.",
+  "homepage": "https://obfuscator.tech"
 }
