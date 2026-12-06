@@ -6,6 +6,7 @@ import { DetailModal } from "@/components/bench/DetailModal";
 import {
   BENCHMARK_FILTERS,
   colorFor,
+  entryHref,
   entryLabel,
   logoFor,
   type BenchmarkEntry,
@@ -147,6 +148,7 @@ export function BenchmarkExplorer({ entries: all, updatedLabel }: { entries: rea
   const [filter, setFilter] = useState<BenchmarkFilter>("All");
   const [view, setView] = useState<View>("Chart");
   const [open, setOpen] = useState<BenchmarkEntry | null>(null);
+  const pushed = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
   const seen = useInView(stage);
 
@@ -157,6 +159,29 @@ export function BenchmarkExplorer({ entries: all, updatedLabel }: { entries: rea
   );
   const count = (f: BenchmarkFilter) => (f === "All" ? all.length : all.filter((e) => e.kind === f).length);
   const List = view === "Chart" ? Chart : Leaderboard;
+
+  const show = (entry: BenchmarkEntry) => {
+    if (!pushed.current) {
+      window.history.pushState(null, "", entryHref(entry));
+      pushed.current = true;
+    }
+    setOpen(entry);
+  };
+  const close = () => {
+    if (pushed.current) {
+      pushed.current = false;
+      window.history.back();
+    }
+    setOpen(null);
+  };
+  useEffect(() => {
+    const onPop = () => {
+      pushed.current = false;
+      setOpen(null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   return (
     <>
@@ -171,10 +196,10 @@ export function BenchmarkExplorer({ entries: all, updatedLabel }: { entries: rea
         <Segmented label="View" options={VIEWS} value={view} onChange={setView} />
       </div>
       <div className={`bm-stage${seen ? " is-in" : ""}`} ref={stage}>
-        <List key={`${view}-${filter}`} entries={entries} max={max} onOpen={setOpen} />
+        <List key={`${view}-${filter}`} entries={entries} max={max} onOpen={show} />
       </div>
       <p className="bm-note">Last updated {updatedLabel}. Links to paid tools may be referral links.</p>
-      {open && <DetailModal entry={open} onClose={() => setOpen(null)} />}
+      {open && <DetailModal entry={open} onClose={close} />}
     </>
   );
 }
