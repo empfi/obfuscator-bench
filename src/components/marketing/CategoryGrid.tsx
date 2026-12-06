@@ -4,9 +4,9 @@ import { useRef } from "react";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const PAD = 40;
-const BULGE = 22;
-const REACH = 150;
-const SIGMA = 90;
+const BULGE = 9;
+const REACH = 130;
+const SIGMA = 120;
 
 interface Outline {
   x: number[];
@@ -94,6 +94,8 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
             const px = pos.x - r.left;
             const py = pos.y - r.top;
             const edge = Math.max(Math.abs(px - w / 2) - w / 2, Math.abs(py - h / 2) - h / 2);
+            card.style.setProperty("--mx", `${px}px`);
+            card.style.setProperty("--my", `${py}px`);
             const amp = BULGE * strength * Math.max(0, 1 - Math.abs(edge) / REACH);
             card.style.setProperty("--shape", amp < 0.05 ? "" : shape(o, px, py, amp));
             if (amp < 0.05) card.style.removeProperty("--shape");
@@ -112,11 +114,13 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
               pos.x = target.x;
               pos.y = target.y;
             }
+            grid.classList.add("is-lit");
             gsap.ticker.add(paint);
           }
         };
         const leave = () => {
           lit = false;
+          grid.classList.remove("is-lit");
         };
         grid.addEventListener("pointermove", move);
         grid.addEventListener("pointerleave", leave);
@@ -124,6 +128,7 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
           grid.removeEventListener("pointermove", move);
           grid.removeEventListener("pointerleave", leave);
           gsap.ticker.remove(paint);
+          grid.classList.remove("is-lit");
           for (const card of items) card.style.removeProperty("--shape");
         };
       });
