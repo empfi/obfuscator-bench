@@ -27,8 +27,7 @@
   --g-orange: var(--caution);
 }
 
-a,
-a:visited {
+:where(a, a:visited) {
   color: inherit;
 }
 
