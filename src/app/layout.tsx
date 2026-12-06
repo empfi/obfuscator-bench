@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   description: SITE.description,
   keywords: [...SITE.keywords],
   applicationName: SITE.name,
+  other: { "darkreader-lock": "lock" },
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: SITE.name, locale: SITE.locale, title, description: SITE.description },
   twitter: { card: "summary_large_image", title, description: SITE.description },

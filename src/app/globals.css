@@ -27,6 +27,11 @@
   --g-orange: var(--caution);
 }
 
+a,
+a:visited {
+  color: inherit;
+}
+
 *,
 *::before,
 *::after {
