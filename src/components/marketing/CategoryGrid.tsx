@@ -56,7 +56,7 @@ function shape(o: Outline, px: number, py: number, amp: number, ox: number, oy: 
       const gy = Math.max(b.top - (oy + o.y[i]), 0, oy + o.y[i] - b.bottom);
       room = Math.min(room, Math.hypot(gx, gy));
     }
-    const k = Math.min(amp * Math.exp(-((d / SIGMA) ** 2)), Math.max(0, (room - 3) / 2));
+    const k = Math.min(amp * Math.exp(-((d / SIGMA) ** 2)), Math.max(0, (room - 9) / 2));
     pts.push(`${(o.x[i] + o.nx[i] * k + PAD).toFixed(1)}px ${(o.y[i] + o.ny[i] * k + PAD).toFixed(1)}px`);
   }
   return `polygon(${pts.join(",")})`;
