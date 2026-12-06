@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getBench } from "@/data/bench-source";
 import { entryHref, entryLabel } from "@/data/benchmarks";
 import { CATEGORIES } from "@/data/categories";
+import { LEGAL_DOCS } from "@/data/legal";
 import { ArrowRight } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { BackToTop } from "./BackToTop";
@@ -22,6 +23,7 @@ export async function Footer() {
   const columns = [
     ...COLUMNS,
     { title: "Obfuscators", links: entries.slice(0, 6).map((e) => ({ href: entryHref(e), label: entryLabel(e) })) },
+    { title: "Legal", links: LEGAL_DOCS.map((d) => ({ href: `/${d.slug}`, label: d.title.replace("Advertising and Affiliate Disclosure", "Disclosure") })) },
   ];
   return (
     <footer data-app-footer="true" className="site-footer">

@@ -1,0 +1,12 @@
+.lg { width: min(760px, calc(100vw - 3rem)); margin: 0 auto; padding: 9rem 0 6rem; }
+.lg h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--text-light); }
+.lg-meta { margin: 1rem 0 0; color: var(--text-dim); font-size: .95rem; }
+.lg-intro { margin: 1.5rem 0 0; font-size: 1.2rem; line-height: 1.6; color: var(--text-muted); }
+.lg section { margin-top: 3rem; }
+.lg h2 { margin: 0 0 .75rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text-light); }
+.lg p, .lg li { color: var(--text-muted); line-height: 1.75; font-size: 1.0625rem; }
+.lg p { margin: 0 0 1rem; }
+.lg ul { margin: 0; padding-left: 1.25rem; }
+.lg li { margin-bottom: .5rem; }
+.lg a { color: var(--text-light); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
+.lg a:hover { text-decoration-color: currentColor; }

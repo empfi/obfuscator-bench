@@ -12,6 +12,7 @@ import "@/styles/bars.css";
 import "@/styles/final-cta.css";
 import "@/styles/bench.css";
 import "@/styles/footer.css";
+import "@/styles/legal.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
