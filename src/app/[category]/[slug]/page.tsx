@@ -90,6 +90,7 @@ export default async function ObfuscatorPage({ params }: PageProps) {
         title={`${entryLabel(entry)} Benchmark Score: ${entry.score}`}
         description={summary}
         imageAlt={`${entryLabel(entry)} score ${entry.score}`}
+        imageTag={`${when.updated}-${entry.score}`}
         accent={colorFor(entry)}
         buttons={[
           { label: `${cat.name} ranking`, url: `${SITE.url}/${cat.id}` },

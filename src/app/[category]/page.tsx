@@ -62,6 +62,7 @@ export default async function CategoryPage({ params }: PageProps) {
         title={cat.seoTitle}
         description={describe(cat, bench.entries)}
         imageAlt={`${cat.name} obfuscator ranking`}
+        imageTag={`${when.updated}-${entries[0]?.score ?? ""}`}
         accent={PLATFORM_COLORS[cat.id]}
         buttons={[
           ...entriesFor(bench.entries, cat.id).slice(0, 3).map((e) => ({ label: entryLabel(e), url: `${SITE.url}/${cat.id}/${e.id}` })),

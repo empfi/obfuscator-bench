@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 export const alt = `${SITE.name} ranking`;
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
+export const revalidate = 60;
 
 export default async function CategoryImage({ params }: { params: Promise<{ category: string }> }) {
   const cat = findCategory((await params).category);
@@ -22,19 +23,14 @@ export default async function CategoryImage({ params }: { params: Promise<{ cate
   return new ImageResponse(
     (
       <OgFrame>
-        <div style={{ display: "flex", flexDirection: "column", width: "100%", gap: 18 }}>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 32 }}>
-            <div style={{ display: "flex", fontSize: 50, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05, whiteSpace: "nowrap" }}>
-              {cat ? `${cat.name} obfuscator benchmarks` : SITE.name}
-            </div>
-            <div style={{ display: "flex", fontSize: 24, fontWeight: 500, color: "#929292", paddingBottom: 6, whiteSpace: "nowrap" }}>
-              {entries.length ? `Updated ${when}` : "Coming soon"}
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", width: "100%", gap: 16 }}>
+          <div style={{ display: "flex", fontSize: 48, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05, whiteSpace: "nowrap" }}>
+            {cat ? `${cat.name} obfuscator benchmarks` : SITE.name}
           </div>
           {entries.length ? (
             <div style={{ display: "flex", flex: 1, gap: 8 }}>
               {entries.map((e, i) => (
-                <div key={e.id} style={{ display: "flex", flexDirection: "column", flex: 1, alignItems: "center", gap: 12 }}>
+                <div key={e.id} style={{ display: "flex", flexDirection: "column", flex: 1, alignItems: "center", gap: 10 }}>
                   <div style={{ display: "flex", flex: 1, width: "100%", alignItems: "flex-end" }}>
                     <div
                       style={{
@@ -66,6 +62,9 @@ export default async function CategoryImage({ params }: { params: Promise<{ cate
           ) : (
             <div style={{ display: "flex", flex: 1, alignItems: "center", fontSize: 40, fontWeight: 700, color: "#929292" }}>Results coming soon</div>
           )}
+          <div style={{ display: "flex", fontSize: 22, fontWeight: 500, color: "#929292", whiteSpace: "nowrap" }}>
+            {entries.length ? `Updated ${when}` : "Coming soon"}
+          </div>
         </div>
       </OgFrame>
     ),

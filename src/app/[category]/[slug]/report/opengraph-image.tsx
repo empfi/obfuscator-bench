@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 export const alt = `${SITE.name} report`;
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
+export const revalidate = 60;
 
 export default async function ReportImage({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const p = await params;

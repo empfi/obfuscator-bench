@@ -54,6 +54,7 @@ export default async function ReportPage({ params }: PageProps) {
         title={`${entryLabel(entry)} Report`}
         description={`Claude read ${found} obfuscated builds of ${entryLabel(entry)} blind. Score: ${entry.score} (Rank #${report.rank} of ${total}). Every finding and quoted line is public.`}
         imageAlt={`${entryLabel(entry)} report — score ${entry.score}`}
+        imageTag={`${report.createdAt}-${entry.score}`}
         accent={color}
         buttons={[
           { label: "Score breakdown", url: `${SITE.url}${entryHref(entry)}` },
