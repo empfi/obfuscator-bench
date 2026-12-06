@@ -36,10 +36,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cat = findCategory((await params).category);
   if (!cat) return {};
   const { entries } = await getBench();
+  const catEntries = entriesFor(entries, cat.id);
   const description = describe(cat, entries);
+  const keywords = [
+    `${cat.name} obfuscator`,
+    `best ${cat.name} obfuscator`,
+    `${cat.name} obfuscator benchmark`,
+    `${cat.name} script protection`,
+    ...new Set(catEntries.slice(0, 6).map((e) => e.name)),
+  ];
   return {
     title: cat.seoTitle,
     description,
+    keywords,
     alternates: { canonical: `/${cat.id}`, types: { "text/plain": "/llms.txt" } },
     openGraph: { type: "website", url: `/${cat.id}`, title: cat.seoTitle, description },
     twitter: { card: "summary_large_image", title: cat.seoTitle, description },
@@ -82,7 +91,9 @@ export default async function CategoryPage({ params }: PageProps) {
             keywords: [`${cat.name} obfuscator`, "obfuscator benchmark", ...entries.slice(0, 5).map((e) => e.name)],
             isAccessibleForFree: true,
             creator: { "@type": "Organization", name: SITE.name, url: SITE.url },
-            variableMeasured: "Overall obfuscation benchmark score",
+            variableMeasured: "Overall obfuscation benchmark score (0-100) across speed, protection, anti-tamper, VM strength, tooling resistance and variety",
+            measurementTechnique: "Blind AI code analysis of three obfuscated builds per version with automated quote verification",
+            distribution: { "@type": "DataDownload", encodingFormat: "text/plain", contentUrl: `${SITE.url}/llms-full.txt` },
             license: `${SITE.url}/${cat.id}`,
           }}
         />

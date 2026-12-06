@@ -35,13 +35,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const entry = findEntry(entries, p.category, p.slug);
   const cat = findCategory(p.category);
   if (!entry || !cat) return {};
-  const title = `${entryLabel(entry)} Benchmark Score: ${entry.score}`;
-  const description = `${entryLabel(entry)} scored ${entry.score} in the ${cat.title.replace(" benchmarks", "")} benchmark. Speed, protection, anti-tamper, VM strength, tooling resistance and variety.`;
+  const leader = entriesFor(entries, cat.id)[0];
+  const title = `${entryLabel(entry)} ${cat.name} Obfuscator Benchmark (${entry.score}/100)`;
+  const description = `${entryLabel(entry)} scored ${entry.score}/100 in the ${cat.title.replace(" benchmarks", "")} benchmark. Speed, protection, anti-tamper, VM strength, tooling resistance and variety.`;
+  const keywords = [
+    entry.name,
+    entryLabel(entry),
+    `${entry.name} ${cat.name} obfuscator`,
+    `${entry.name} benchmark`,
+    `${entry.name} review`,
+    `${cat.name} obfuscator`,
+    ...(leader && leader.id !== entry.id ? [`${entry.name} vs ${leader.name}`] : []),
+  ];
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: entryHref(entry), types: { "text/plain": "/llms.txt" } },
-    openGraph: { url: entryHref(entry), title, description },
+    openGraph: { type: "article", url: entryHref(entry), title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -66,16 +78,63 @@ export default async function ObfuscatorPage({ params }: PageProps) {
   const faq = [
     { q: `How good is ${entryLabel(entry)}?`, a: summary },
     { q: `Is ${entryLabel(entry)} free?`, a: `${entryLabel(entry)} is listed as ${entry.kind.toLowerCase()} in the ${cat.name} benchmark.` },
+    ...(details
+      ? [
+          {
+            q: `What are ${entryLabel(entry)}'s strengths and weaknesses?`,
+            a: `Strongest at ${details.strongest.title} and weakest at ${details.weakest.title}. Axis scores (out of 10): ${details.scores.map((s) => `${s.title} ${s.score}`).join(", ")}.`,
+          },
+        ]
+      : []),
+    ...(entry.report
+      ? [
+          {
+            q: `Where can I read the full analysis for ${entryLabel(entry)}?`,
+            a: `The full report with quoted lines from three obfuscated builds is public at ${SITE.url}${entryHref(entry)}/report.`,
+          },
+        ]
+      : []),
     { q: `What is the best ${cat.name} obfuscator?`, a: `${entryLabel(leader)} currently has the highest score at ${leader.score}. See the full ranking at ${SITE.url}/${cat.id}.` },
   ];
 
+  const isFree = entry.kind === "Free" || entry.kind === "Open";
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Review",
-    name: `${entryLabel(entry)} benchmark`,
+    name: `${entryLabel(entry)} ${cat.name} obfuscator benchmark`,
     url: `${SITE.url}${entryHref(entry)}`,
-    itemReviewed: { "@type": "SoftwareApplication", name: entry.name, applicationCategory: "SecurityApplication", softwareVersion: entry.version },
+    itemReviewed: {
+      "@type": "SoftwareApplication",
+      name: entry.name,
+      applicationCategory: "SecurityApplication",
+      operatingSystem: cat.id === "roblox" ? "Roblox" : "Cross-platform",
+      ...(entry.version ? { softwareVersion: entry.version } : {}),
+      ...(external ? { url: entry.url } : {}),
+      ...(isFree ? { offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } } : {}),
+      ...(details
+        ? {
+            additionalProperty: details.scores.map((s) => ({
+              "@type": "PropertyValue",
+              name: s.title,
+              value: s.score,
+              maxValue: 10,
+            })),
+          }
+        : {}),
+    },
     reviewRating: { "@type": "Rating", ratingValue: entry.score, bestRating: 100, worstRating: 0 },
+    ...(details
+      ? {
+          positiveNotes: {
+            "@type": "ItemList",
+            itemListElement: [{ "@type": "ListItem", position: 1, name: `Strongest at ${details.strongest.title}` }],
+          },
+          negativeNotes: {
+            "@type": "ItemList",
+            itemListElement: [{ "@type": "ListItem", position: 1, name: `Weakest at ${details.weakest.title}` }],
+          },
+        }
+      : {}),
     author: { "@type": "Organization", name: SITE.name, url: SITE.url },
     datePublished: "2026-12-01",
     dateModified: when.updated,

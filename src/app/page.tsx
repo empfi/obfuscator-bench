@@ -18,15 +18,34 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Obfuscator Bench: Open Obfuscator Benchmarks for Roblox, Luau & Lua" },
   description: SITE.description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
   openGraph: { type: "website", url: "/", title: "Obfuscator Bench: Open Obfuscator Benchmarks", description: SITE.description },
+  twitter: { card: "summary_large_image", title: "Obfuscator Bench: Open Obfuscator Benchmarks", description: SITE.description },
 };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, description: SITE.description, inLanguage: "en" },
-    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/mark.png` },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE.url}/#org` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#org`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/brand/mark.png`,
+      sameAs: [
+        "https://github.com/empfi/obfuscator-bench",
+        "https://github.com/empfi/umbra-benchmark-roblox",
+      ],
+    },
   ],
 };
 

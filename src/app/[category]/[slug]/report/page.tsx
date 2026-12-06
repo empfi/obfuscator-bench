@@ -23,14 +23,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const p = await params;
   const { entries } = await getBench();
   const entry = findEntry(entries, p.category, p.slug);
-  if (!entry) return {};
-  const title = `${entryLabel(entry)} Report`;
-  const description = `Full report for ${entryLabel(entry)}: every finding with quoted lines from the obfuscated builds, axis scores and how much builds differ.`;
+  const cat = findCategory(p.category);
+  if (!entry || !cat) return {};
+  const title = `${entryLabel(entry)} ${cat.name} Obfuscator Report & Code Analysis`;
+  const description = `Full report for ${entryLabel(entry)} (score ${entry.score}/100): every finding with quoted lines from the obfuscated builds, axis scores and build-to-build variety.`;
+  const keywords = [
+    entry.name,
+    entryLabel(entry),
+    `${entry.name} report`,
+    `${entry.name} analysis`,
+    `${entry.name} deobfuscation`,
+    `${entry.name} ${cat.name} obfuscator`,
+  ];
   return {
     title,
     description,
-    alternates: { canonical: `${entryHref(entry)}/report` },
-    openGraph: { url: `${entryHref(entry)}/report`, title, description },
+    keywords,
+    alternates: { canonical: `${entryHref(entry)}/report`, types: { "text/plain": "/llms.txt" } },
+    openGraph: { type: "article", url: `${entryHref(entry)}/report`, title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -46,9 +57,31 @@ export default async function ReportPage({ params }: PageProps) {
   const color = colorFor(entry);
   const found = report.samples.length;
   const total = bench.entries.filter((e) => e.category === cat.id).length;
+  const reportUrl = `${SITE.url}${entryHref(entry)}/report`;
+
+  const reportStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: `${entryLabel(entry)} ${cat.name} Obfuscator Report`,
+    description: `Blind AI code analysis of ${found} obfuscated builds of ${entryLabel(entry)} (score ${entry.score}/100, rank #${report.rank} of ${total}).`,
+    url: reportUrl,
+    mainEntityOfPage: reportUrl,
+    datePublished: "2026-12-01",
+    dateModified: report.createdAt,
+    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    about: {
+      "@type": "SoftwareApplication",
+      name: entry.name,
+      applicationCategory: "SecurityApplication",
+      ...(entry.version ? { softwareVersion: entry.version } : {}),
+    },
+    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  };
 
   return (
     <Reveal>
+      <JsonLd data={reportStructuredData} />
       <DiscordEmbed
         path={`${entryHref(entry)}/report`}
         title={`${entryLabel(entry)} Report`}

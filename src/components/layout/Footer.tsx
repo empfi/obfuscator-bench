@@ -3,7 +3,7 @@ import { getBench } from "@/data/bench-source";
 import { entryHref, entryLabel } from "@/data/benchmarks";
 import { CATEGORIES } from "@/data/categories";
 import { LEGAL_DOCS } from "@/data/legal";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, GithubLogo } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { BackToTop } from "./BackToTop";
 import { FooterWordmark } from "./FooterWordmark";
@@ -61,9 +61,11 @@ export async function Footer() {
           target="_blank"
           rel="noopener noreferrer"
           className="footer-link"
-          style={{ fontSize: 13 }}
+          style={{ fontSize: 13, display: "inline-flex", alignItems: "center", gap: 6 }}
         >
-          ...is opensource
+          ...is
+          <GithubLogo size={14} aria-hidden="true" />
+          opensource
         </a>
       </div>
 

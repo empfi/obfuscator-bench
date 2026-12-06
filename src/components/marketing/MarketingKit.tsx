@@ -24,11 +24,33 @@ export function StartPill({ href, label, external }: StartPillProps) {
       </span>
     </>
   );
-  return external ? (
-    <a href={href} className="fx-cta" target="_blank" rel="sponsored noopener noreferrer">{content}</a>
-  ) : (
-    <Link href={href} className="fx-cta">{content}</Link>
-  );
+  if (external) {
+    return (
+      <a href={href} className="fx-cta" target="_blank" rel="sponsored noopener noreferrer">{content}</a>
+    );
+  }
+  if (href.startsWith("#")) {
+    const id = href.slice(1);
+    return (
+      <a
+        href={href}
+        className="fx-cta"
+        onClick={(e) => {
+          const target = document.getElementById(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+            if (window.location.hash !== href) {
+              history.pushState(null, "", href);
+            }
+          }
+        }}
+      >
+        {content}
+      </a>
+    );
+  }
+  return <Link href={href} className="fx-cta">{content}</Link>;
 }
 
 export interface HeroAction {
