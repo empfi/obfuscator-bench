@@ -57,10 +57,10 @@ export function OgFrame({ children }: { children: ReactNode }) {
   );
 }
 
-/** Fetches a PNG logo as a data URI, or null when it is missing. The OG renderer cannot draw WebP. */
-export async function ogLogo(webpUrl: string): Promise<string | null> {
+/** Fetches a logo as a data URI, or null when it is missing. */
+export async function ogLogo(url: string): Promise<string | null> {
   try {
-    const res = await fetch(webpUrl.replace(/\.webp$/, ".png"), { signal: AbortSignal.timeout(3000) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
     if (!res.ok || !(res.headers.get("content-type") ?? "").startsWith("image/")) return null;
     const bytes = new Uint8Array(await res.arrayBuffer());
     let bin = "";

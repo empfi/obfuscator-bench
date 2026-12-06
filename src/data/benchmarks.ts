@@ -39,7 +39,7 @@ const FAMILY_COLORS: Record<string, string> = {
   "IronBrew 3": "#ffb27a", Prometheus: "#c8d86a", LuaObfuscator: "#e596d2", IronBrew: "#5fd8d4",
 };
 export const CDN_BASE = "https://cdn.obfuscator.tech";
-export const logoFor = (e: BenchmarkEntry) => `${CDN_BASE}/${e.category}/${e.name.toLowerCase().replace(/\s+/g, "")}.webp`;
+export const logoFor = (e: BenchmarkEntry) => `${CDN_BASE}/${e.category}/${e.name.toLowerCase().replace(/\s+/g, "")}.png`;
 export const colorFor = (e: BenchmarkEntry) => FAMILY_COLORS[e.name] ?? "#ababab";
 
 export const BENCHMARKS_HERO = {

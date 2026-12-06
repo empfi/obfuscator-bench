@@ -13,7 +13,7 @@ npm run dev
 
 Each category reads one file from the CDN: `https://cdn.obfuscator.tech/<category>/bench.json`. Set `BENCH_DATA_BASE` to read from another base URL. See `public/bench.example.json` for the format.
 
-Logos live next to it: `https://cdn.obfuscator.tech/<category>/<name lowercased, no spaces>.webp`.
+Logos live next to it: `https://cdn.obfuscator.tech/<category>/<name lowercased, no spaces>.png`.
 
 ## Deploy
 
