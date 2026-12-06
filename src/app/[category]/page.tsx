@@ -8,6 +8,7 @@ import { Faq } from "@/components/seo/Faq";
 import { SponsorCard } from "@/components/marketing/SponsorCard";
 import { ResultsSummary } from "@/components/seo/ResultsSummary";
 import { PLATFORM_COLORS } from "@/components/ui/PlatformLogo";
+import { DiscordEmbed } from "@/components/seo/DiscordEmbed";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBench } from "@/data/bench-source";
 import { BENCHMARKS_HERO, benchmarksStructuredData, entriesFor, entryLabel, type BenchmarkEntry } from "@/data/benchmarks";
@@ -56,6 +57,17 @@ export default async function CategoryPage({ params }: PageProps) {
     <>
       <JsonLd data={benchmarksStructuredData(bench.entries, when.updated, cat.id, cat.title, cat.intro)} />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: cat.name, path: `/${cat.id}` }])} />
+      <DiscordEmbed
+        path={`/${cat.id}`}
+        title={cat.seoTitle}
+        description={describe(cat, bench.entries)}
+        imageAlt={`${cat.name} obfuscator ranking`}
+        accent={PLATFORM_COLORS[cat.id]}
+        buttons={[
+          ...entriesFor(bench.entries, cat.id).slice(0, 3).map((e) => ({ label: entryLabel(e), url: `${SITE.url}/${cat.id}/${e.id}` })),
+          { label: "All benchmarks", url: SITE.url },
+        ]}
+      />
       {entries.length > 0 && (
         <JsonLd
           data={{

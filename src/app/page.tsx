@@ -7,6 +7,7 @@ import { Creators } from "@/components/marketing/Creators";
 import { CtaBanner, MarketingHero, Section, Steps } from "@/components/marketing/MarketingKit";
 import { PLATFORM_COLORS, PlatformLogo } from "@/components/ui/PlatformLogo";
 import { Faq } from "@/components/seo/Faq";
+import { DiscordEmbed } from "@/components/seo/DiscordEmbed";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBench } from "@/data/bench-source";
 import { METHOD_STEPS, colorFor, entriesFor, entryLabel, logoFor } from "@/data/benchmarks";
@@ -34,6 +35,13 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={structuredData} />
+      <DiscordEmbed
+        path="/"
+        title="Obfuscator Bench: Open Obfuscator Benchmarks"
+        description={SITE.description}
+        imageAlt="Obfuscator Bench"
+        buttons={CATEGORIES.map((c) => ({ label: `${c.name} benchmarks`, url: `${SITE.url}/${c.id}` }))}
+      />
       <MarketingHero
         art={"BENCH"}
         title="Open benchmarks for code obfuscators"

@@ -8,6 +8,7 @@ import { AsciiArt } from "@/components/ui/AsciiArt";
 import { CtaBanner } from "@/components/marketing/MarketingKit";
 import { getBench } from "@/data/bench-source";
 import { Faq } from "@/components/seo/Faq";
+import { DiscordEmbed } from "@/components/seo/DiscordEmbed";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import {
@@ -82,6 +83,17 @@ export default async function ObfuscatorPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={structuredData} />
+      <DiscordEmbed
+        path={entryHref(entry)}
+        title={`${entryLabel(entry)} Benchmark Score: ${entry.score}`}
+        description={summary}
+        imageAlt={`${entryLabel(entry)} score ${entry.score}`}
+        accent={colorFor(entry)}
+        buttons={[
+          { label: `${cat.name} ranking`, url: `${SITE.url}/${cat.id}` },
+          { label: "All benchmarks", url: SITE.url },
+        ]}
+      />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: cat.name, path: `/${cat.id}` }, { name: entryLabel(entry), path: entryHref(entry) }])} />
       <section className="mk-section entry-hero has-art" style={{ "--c": colorFor(entry) } as React.CSSProperties}>
         <AsciiArt art={entry.name} color={colorFor(entry)} />
