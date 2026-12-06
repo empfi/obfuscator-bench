@@ -41,7 +41,11 @@ export async function Footer() {
               <ul>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="footer-link">{l.label}</Link>
+                    {l.href.startsWith("http") ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="footer-link">{l.label}</a>
+                    ) : (
+                      <Link href={l.href} className="footer-link">{l.label}</Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -51,6 +55,17 @@ export async function Footer() {
       </div>
 
       <FooterWordmark />
+      <div style={{ textAlign: "center", marginTop: -20, marginBottom: 16 }}>
+        <a
+          href="https://github.com/empfi/obfuscator-bench"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-link"
+          style={{ fontSize: 13 }}
+        >
+          ...is opensource
+        </a>
+      </div>
 
       <div className="ft-bottom">
         <span>© {SITE.year} {SITE.name}</span>

@@ -81,6 +81,13 @@ export default async function HomePage() {
 
       <Section title="How we score" subtitle="Blind, and with receipts">
         <Steps items={METHOD_STEPS} />
+        <p className="mk-prose" style={{ marginTop: 18 }}>
+          The Roblox benchmark runner is open source on{" "}
+          <a href="https://github.com/empfi/umbra-benchmark-roblox" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          .
+        </p>
       </Section>
 
       <Section title="The Creators" subtitle="Who makes this">
