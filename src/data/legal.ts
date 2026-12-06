@@ -73,7 +73,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
   {
     slug: "terms",
     title: "Terms of Use",
-    description: "The rules for using Obfuscator Bench: informational results, no warranty and no affiliation with the tools listed.",
+    description: "The rules for using Obfuscator Bench: informational results, no warranty and independence from the tools listed.",
     intro: "By using Obfuscator Bench you agree to these terms. They are short on purpose.",
     sections: [
       {
@@ -95,9 +95,9 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
         ],
       },
       {
-        heading: "No affiliation, trademarks",
+        heading: "Independence and trademarks",
         paragraphs: [
-          "Obfuscator Bench is not affiliated with Roblox Corporation or with any obfuscator listed. All names, logos and trademarks belong to their owners and are used only to identify the tools being compared.",
+          "Obfuscator Bench is independent. It is not owned, operated or endorsed by Roblox Corporation or by any obfuscator listed. We do have referral arrangements with some vendors, which are described in the [Advertising and affiliate disclosure](/disclosure). All names, logos and trademarks belong to their owners and are used only to identify the tools being compared.",
         ],
       },
       {

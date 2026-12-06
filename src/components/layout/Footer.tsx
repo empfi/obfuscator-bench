@@ -54,7 +54,7 @@ export async function Footer() {
 
       <div className="ft-bottom">
         <span>© {SITE.year} {SITE.name}</span>
-        <p>Not affiliated with Roblox Corporation or any obfuscator listed. Links to paid tools may be referral links.</p>
+        <p>Independent benchmarks, not endorsed by Roblox Corporation or any obfuscator listed. Some links to paid tools are referral links.</p>
         <BackToTop />
       </div>
     </footer>
