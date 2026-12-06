@@ -6,12 +6,14 @@ import { EntryHints } from "@/components/bench/EntryHints";
 import { Reveal } from "@/components/ui/Reveal";
 import { ReportView } from "@/components/report/ReportView";
 import { AsciiArt } from "@/components/ui/AsciiArt";
+import { DiscordEmbed } from "@/components/seo/DiscordEmbed";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBench } from "@/data/bench-source";
 import { colorFor, entryHref, entryLabel, findEntry, logoFor } from "@/data/benchmarks";
 import { findCategory } from "@/data/categories";
 import { getReport } from "@/data/report";
 import { breadcrumbs } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ category: string; slug: string }>;
@@ -43,9 +45,21 @@ export default async function ReportPage({ params }: PageProps) {
 
   const color = colorFor(entry);
   const found = report.samples.length;
+  const total = bench.entries.filter((e) => e.category === cat.id).length;
 
   return (
     <Reveal>
+      <DiscordEmbed
+        path={`${entryHref(entry)}/report`}
+        title={`${entryLabel(entry)} Report`}
+        description={`Claude read ${found} obfuscated builds of ${entryLabel(entry)} blind. Score: ${entry.score} (Rank #${report.rank} of ${total}). Every finding and quoted line is public.`}
+        imageAlt={`${entryLabel(entry)} report — score ${entry.score}`}
+        accent={color}
+        buttons={[
+          { label: "Score breakdown", url: `${SITE.url}${entryHref(entry)}` },
+          { label: `${cat.name} ranking`, url: `${SITE.url}/${cat.id}` },
+        ]}
+      />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: cat.name, path: `/${cat.id}` }, { name: entryLabel(entry), path: entryHref(entry) }, { name: "Report", path: `${entryHref(entry)}/report` }])} />
       <section data-rv-list className="mk-section entry-hero rp-hero has-art" style={{ "--c": color } as React.CSSProperties}>
         <AsciiArt art={entry.name} color={color} />
