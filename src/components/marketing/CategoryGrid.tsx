@@ -81,6 +81,8 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
           scrollTrigger: { trigger: root.current, start: "top 85%", once: true },
         });
 
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
         const grid = root.current!;
         const target = { x: 0, y: 0 };
         const pos = { x: 0, y: 0 };
@@ -115,6 +117,7 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
           }
         };
         const move = (e: PointerEvent) => {
+          if (e.pointerType !== "mouse") return;
           target.x = e.clientX;
           target.y = e.clientY;
           if (!lit) {
