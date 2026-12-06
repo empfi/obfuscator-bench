@@ -12,10 +12,10 @@ function inline(text: string): ReactNode[] {
   let last = 0;
   for (const m of text.matchAll(LINK)) {
     out.push(text.slice(last, m.index));
-    const external = /^https?:\/\//.test(m[2]);
+    const external = /^(https?:\/\/|mailto:)/.test(m[2]);
     out.push(
       external ? (
-        <a key={m.index} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>
+        <a key={m.index} href={m[2]} {...(m[2].startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{m[1]}</a>
       ) : (
         <Link key={m.index} href={m[2]}>{m[1]}</Link>
       ),

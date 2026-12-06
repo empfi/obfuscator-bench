@@ -14,7 +14,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-const CONTACT = "You can reach us through [empfi.me](https://empfi.me).";
+const CONTACT = "You can reach us at [contact@obfuscator.tech](mailto:contact@obfuscator.tech).";
 
 export const LEGAL_DOCS: readonly LegalDoc[] = [
   {
