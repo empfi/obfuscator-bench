@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { getBench } from "@/data/bench-source";
+import { entryHref, entryLabel } from "@/data/benchmarks";
+import { CATEGORIES } from "@/data/categories";
+import { ArrowRight } from "@/components/icons";
+import { SITE } from "@/lib/site";
+import { BackToTop } from "./BackToTop";
+import { FooterWordmark } from "./FooterWordmark";
+
+const COLUMNS = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/", label: "Home" },
+      ...CATEGORIES.map((c) => ({ href: `/${c.id}`, label: `${c.name} benchmarks` })),
+    ],
+  },
+];
+
+export async function Footer() {
+  const { entries } = await getBench();
+  const columns = [
+    ...COLUMNS,
+    { title: "Obfuscators", links: entries.slice(0, 6).map((e) => ({ href: entryHref(e), label: entryLabel(e) })) },
+  ];
+  return (
+    <footer data-app-footer="true" className="site-footer">
+      <div className="ft-top">
+        <div className="ft-lead">
+          <h2>Compare obfuscators before you commit.</h2>
+          <Link href="/#benchmarks" className="ft-cta">
+            Choose a benchmark <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <nav className="ft-cols" aria-label="Footer">
+          {columns.map((col) => (
+            <div key={col.title} className="ft-col">
+              <h3>{col.title}</h3>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="footer-link">{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+
+      <FooterWordmark />
+
+      <div className="ft-bottom">
+        <span>© {SITE.year} {SITE.name}</span>
+        <p>Not affiliated with Roblox Corporation or any obfuscator listed. Links to paid tools may be referral links.</p>
+        <BackToTop />
+      </div>
+    </footer>
+  );
+}

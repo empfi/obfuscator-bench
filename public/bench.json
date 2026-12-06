@@ -1,0 +1,123 @@
+{
+  "updated": "2026-12-06",
+  "entries": [
+    {
+      "id": "luraph-15-0",
+      "name": "Luraph",
+      "version": "v15.0",
+      "kind": "Paid",
+      "score": 50.9
+    },
+    {
+      "id": "luraph-15-1",
+      "name": "Luraph",
+      "version": "v15.1",
+      "kind": "Paid",
+      "score": 50.0
+    },
+    {
+      "id": "luraph-15-2",
+      "name": "Luraph",
+      "version": "v15.2",
+      "kind": "Paid",
+      "score": 49.7
+    },
+    {
+      "id": "centurion-26-2",
+      "name": "Centurion",
+      "version": "26.2",
+      "kind": "Paid",
+      "score": 49.5,
+      "url": "https://centurion.best/login",
+      "referral": true
+    },
+    {
+      "id": "centurion-6-3-4",
+      "name": "Centurion",
+      "version": "v6.3.4",
+      "kind": "Paid",
+      "score": 49.5,
+      "url": "https://centurion.best/login",
+      "referral": true
+    },
+    {
+      "id": "centurion-26-1",
+      "name": "Centurion",
+      "version": "26.1",
+      "kind": "Paid",
+      "score": 47.7,
+      "url": "https://centurion.best/login",
+      "referral": true
+    },
+    {
+      "id": "wynfuscate-2026q3",
+      "name": "wYnFuscate",
+      "version": "2026Q3",
+      "kind": "Free",
+      "score": 45.6
+    },
+    {
+      "id": "luraph-14-9",
+      "name": "Luraph",
+      "version": "v14.9",
+      "kind": "Paid",
+      "score": 39.3
+    },
+    {
+      "id": "lps-v2",
+      "name": "LPS",
+      "version": "v2",
+      "kind": "Paid",
+      "score": 38.4
+    },
+    {
+      "id": "luraph-14-7",
+      "name": "Luraph",
+      "version": "v14.7",
+      "kind": "Paid",
+      "score": 37.4
+    },
+    {
+      "id": "moonveil-2-0-26",
+      "name": "MoonVeil",
+      "version": "2.0.26",
+      "kind": "Paid",
+      "score": 37.0
+    },
+    {
+      "id": "luraph-14-8",
+      "name": "Luraph",
+      "version": "v14.8",
+      "kind": "Paid",
+      "score": 30.3
+    },
+    {
+      "id": "ironbrew-3-v0-248",
+      "name": "IronBrew 3",
+      "version": "v0.248",
+      "kind": "Open",
+      "score": 26.0
+    },
+    {
+      "id": "prometheus-strong",
+      "name": "Prometheus",
+      "version": "Strong",
+      "kind": "Open",
+      "score": 24.2
+    },
+    {
+      "id": "luaobfuscator-vm",
+      "name": "LuaObfuscator",
+      "version": "VM",
+      "kind": "Free",
+      "score": 23.2
+    },
+    {
+      "id": "ironbrew-1",
+      "name": "IronBrew",
+      "version": "1",
+      "kind": "Open",
+      "score": 22.4
+    }
+  ]
+}

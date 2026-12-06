@@ -1,0 +1,19 @@
+:root {
+  --graphite-950: #09090b;
+  --graphite-900: #0c0d10;
+  --graphite-850: #111114;
+  --graphite-800: #18181c;
+  --graphite-700: #25262b;
+  --graphite-600: #3a3d45;
+  --graphite-500: #6b7079;
+  --graphite-400: #8b909a;
+  --graphite-300: #a5a9b2;
+  --silver-200: #c7ccd4;
+  --silver-100: #e4e7ec;
+  --paper-50: #f4f5f7;
+  --positive: #10b981;
+  --caution: #f59e0b;
+
+  --brand-accent: var(--silver-200);
+  --brand-tech: var(--graphite-500);
+}

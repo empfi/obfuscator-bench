@@ -1,0 +1,36 @@
+.final-cta { position: relative; isolation: isolate; overflow: hidden; padding: 10rem 1.5rem 11rem; text-align: center; }
+        .final-cta-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+        .final-cta::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+          background:
+            radial-gradient(ellipse 40% 40% at 50% 45%, rgba(9, 9, 11,0.45) 0%, rgba(9, 9, 11,0) 100%),
+            linear-gradient(180deg, #09090b 0%, rgba(9, 9, 11,0) 30%, rgba(9, 9, 11,0) 75%, #09090b 100%); }
+        .final-cta-card { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+        .final-cta h2 {
+          margin: 0 auto 0.75rem;
+          max-width: 720px;
+          font-size: clamp(2rem, 5vw, 3.5rem);
+          font-weight: 500;
+          letter-spacing: -0.03em;
+          line-height: 1.15;
+          color: #f4f5f7;
+          text-wrap: balance;
+        }
+        .final-cta p {
+          margin: 0 auto 2rem;
+          max-width: 520px;
+          font-size: 1rem;
+          line-height: 1.55;
+          color: rgba(255, 255, 255, 0.6);
+          text-wrap: pretty;
+        }
+        .final-cta-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
+        .fcta-link { color: rgba(255,255,255,.75); font-weight: 500; text-decoration: none; transition: color .2s ease; }
+        .fcta-link:hover { color: #fff; }
+        .final-cta-note { margin: 1rem 0 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.45); }
+        @media (max-width: 640px) {
+          .final-cta { padding: 7rem 1.25rem 9rem; }
+          .final-cta-scene { object-position: 30% bottom; }
+          .final-cta-actions { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
+          .final-cta-actions .fx-cta { justify-content: space-between; }
+          .final-cta-actions .hero-btn { justify-content: center; }
+        }
