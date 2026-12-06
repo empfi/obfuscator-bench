@@ -18,6 +18,8 @@ const isExternal = (url: string) => /^https?:\/\//.test(url);
 export function DetailModal({ entry, onClose }: DetailModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const timer = useRef(0);
+  const navigating = useRef(false);
+  const lockRef = useRef<{ html: string; body: string } | null>(null);
   const [closing, setClosing] = useState(false);
   const details = useMemo(() => buildDetails(entry), [entry]);
 
@@ -33,6 +35,7 @@ export function DetailModal({ entry, onClose }: DetailModalProps) {
     const previous = document.activeElement as HTMLElement | null;
     const html = document.documentElement;
     const lock = { html: html.style.overflow, body: document.body.style.overflow };
+    lockRef.current = lock;
     html.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     const modal = closeRef.current?.closest(".bm-modal");
@@ -65,9 +68,21 @@ export function DetailModal({ entry, onClose }: DetailModalProps) {
       document.removeEventListener("touchmove", stop);
       html.style.overflow = lock.html;
       document.body.style.overflow = lock.body;
-      previous?.focus?.();
+      if (navigating.current) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      } else if (previous?.isConnected) {
+        previous.focus();
+      }
     };
   }, [requestClose]);
+
+  const prepareNav = () => {
+    navigating.current = true;
+    if (lockRef.current) {
+      document.documentElement.style.overflow = lockRef.current.html;
+      document.body.style.overflow = lockRef.current.body;
+    }
+  };
 
   const logo = logoFor(entry);
 
@@ -93,8 +108,8 @@ export function DetailModal({ entry, onClose }: DetailModalProps) {
         <div className="bm-mfoot">
           <span>{details && <>Strongest at <b>{details.strongest.title}</b>, weakest at <b>{details.weakest.title}</b>.</>}</span>
           <span style={{ display: "flex", flexWrap: "wrap", gap: ".75rem" }}>
-            <Link className="mk-btn mk-btn-secondary" href={`/${entry.category}/${entry.id}`}>Full breakdown</Link>
-            {entry.report && <Link className="mk-btn mk-btn-secondary" href={`/${entry.category}/${entry.id}/report`}>Report</Link>}
+            <Link className="mk-btn mk-btn-secondary" href={`/${entry.category}/${entry.id}`} onClick={prepareNav}>Full breakdown</Link>
+            {entry.report && <Link className="mk-btn mk-btn-secondary" href={`/${entry.category}/${entry.id}/report`} onClick={prepareNav}>Report</Link>}
             {entry.url && (
               <a
                 className="mk-btn mk-btn-primary"

@@ -354,7 +354,7 @@ export function ReportView({ report, color }: { report: Report; color: string })
         <SamplePanel key={sample.name} sample={sample} onOpen={open} />
       </section>
 
-      <section data-rv className="mk-section" aria-label="Builds compared">
+      <section className="mk-section" aria-label="Builds compared">
         <Title>Builds compared</Title>
         <p className="mk-prose">Anything that stays the same across builds only has to be broken once.</p>
         <Inspector
@@ -408,7 +408,7 @@ export function ReportView({ report, color }: { report: Report; color: string })
       </section>
 
       {report.problems.length > 0 && (
-        <section data-rv className="mk-section" aria-label="Rejected claims">
+        <section className="mk-section" aria-label="Rejected claims">
           <Title>Rejected by the checker</Title>
           <p className="mk-prose">Every finding needs a real quote from the file. These didn&apos;t match, so the checker threw them out and they didn&apos;t count toward the score.</p>
           <ul className="rp-problems">{report.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
