@@ -32,7 +32,6 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE.name, locale: SITE.locale, title, description: SITE.description },
   twitter: { card: "summary_large_image", title, description: SITE.description },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  icons: { icon: "/brand/mark.svg" },
 };
 
 export const viewport: Viewport = {

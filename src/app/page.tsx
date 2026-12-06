@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { FamilyLogo } from "@/components/bench/FamilyLogo";
 import { ArrowRight } from "@/components/icons";
+import { CategoryGrid } from "@/components/marketing/CategoryGrid";
 import { Creators } from "@/components/marketing/Creators";
 import { CtaBanner, MarketingHero, Section, Steps } from "@/components/marketing/MarketingKit";
 import { PLATFORM_COLORS, PlatformLogo } from "@/components/ui/PlatformLogo";
@@ -24,7 +25,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, description: SITE.description, inLanguage: "en" },
-    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/mark.svg` },
+    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/mark.png` },
   ],
 };
 
@@ -43,7 +44,7 @@ export default async function HomePage() {
       />
 
       <Section id="benchmarks" title="Pick a benchmark" subtitle="One page per kind of obfuscator">
-        <ul className="cat-grid">
+        <CategoryGrid>
           {CATEGORIES.map((c) => {
             const top = entriesFor(entries, c.id)[0];
             return (
@@ -67,7 +68,7 @@ export default async function HomePage() {
               </li>
             );
           })}
-        </ul>
+        </CategoryGrid>
       </Section>
 
       <Section title="Built to be checked" subtitle="Four rules behind every score">
