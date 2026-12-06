@@ -22,18 +22,44 @@ export function CategoryGrid({ children }: { children: React.ReactNode }) {
           scrollTrigger: { trigger: root.current, start: "top 85%", once: true },
         });
 
-        const cleanups = items.map((card) => {
-          const setX = gsap.quickSetter(card, "--mx", "px");
-          const setY = gsap.quickSetter(card, "--my", "px");
-          const move = (e: PointerEvent) => {
+        const grid = root.current!;
+        const target = { x: 0, y: 0 };
+        const pos = { x: 0, y: 0 };
+        let lit = false;
+
+        const paint = () => {
+          pos.x += (target.x - pos.x) * 0.12;
+          pos.y += (target.y - pos.y) * 0.12;
+          for (const card of items) {
             const r = card.getBoundingClientRect();
-            setX(e.clientX - r.left);
-            setY(e.clientY - r.top);
-          };
-          card.addEventListener("pointermove", move);
-          return () => card.removeEventListener("pointermove", move);
-        });
-        return () => cleanups.forEach((c) => c());
+            card.style.setProperty("--mx", `${pos.x - r.left}px`);
+            card.style.setProperty("--my", `${pos.y - r.top}px`);
+          }
+        };
+        const enter = (e: PointerEvent) => {
+          target.x = e.clientX;
+          target.y = e.clientY;
+          if (!lit) {
+            pos.x = target.x;
+            pos.y = target.y;
+            lit = true;
+            grid.classList.add("is-lit");
+            gsap.ticker.add(paint);
+          }
+        };
+        const leave = () => {
+          lit = false;
+          grid.classList.remove("is-lit");
+          gsap.delayedCall(0.6, () => !lit && gsap.ticker.remove(paint));
+        };
+        grid.addEventListener("pointermove", enter);
+        grid.addEventListener("pointerleave", leave);
+        return () => {
+          grid.removeEventListener("pointermove", enter);
+          grid.removeEventListener("pointerleave", leave);
+          gsap.ticker.remove(paint);
+          grid.classList.remove("is-lit");
+        };
       });
       return () => mm.revert();
     },
