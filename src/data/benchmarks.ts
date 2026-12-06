@@ -40,7 +40,7 @@ const FAMILY_COLORS: Record<string, string> = {
 };
 export const CDN_BASE = "https://cdn.obfuscator.tech";
 export const logoFor = (e: BenchmarkEntry) => `${CDN_BASE}/${e.category}/${e.name.toLowerCase().replace(/\s+/g, "")}.webp`;
-export const colorFor = (e: BenchmarkEntry) => FAMILY_COLORS[e.name] ?? "#a5a9b2";
+export const colorFor = (e: BenchmarkEntry) => FAMILY_COLORS[e.name] ?? "#ababab";
 
 export const BENCHMARKS_HERO = {
   title: "Roblox Luau obfuscator benchmarks",

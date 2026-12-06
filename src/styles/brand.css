@@ -1,16 +1,16 @@
 :root {
-  --graphite-950: #09090b;
-  --graphite-900: #0c0d10;
-  --graphite-850: #111114;
-  --graphite-800: #18181c;
-  --graphite-700: #25262b;
-  --graphite-600: #3a3d45;
-  --graphite-500: #6b7079;
-  --graphite-400: #8b909a;
-  --graphite-300: #a5a9b2;
-  --silver-200: #c7ccd4;
-  --silver-100: #e4e7ec;
-  --paper-50: #f4f5f7;
+  --graphite-950: #0a0a0a;
+  --graphite-900: #0e0e0e;
+  --graphite-850: #121212;
+  --graphite-800: #191919;
+  --graphite-700: #272727;
+  --graphite-600: #3f3f3f;
+  --graphite-500: #717171;
+  --graphite-400: #929292;
+  --graphite-300: #ababab;
+  --silver-200: #cdcdcd;
+  --silver-100: #e8e8e8;
+  --paper-50: #f5f5f5;
   --positive: #10b981;
   --caution: #f59e0b;
 

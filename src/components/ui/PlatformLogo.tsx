@@ -30,7 +30,7 @@ export function PlatformLogo({ id, size = 52 }: { id: CategoryId; size?: number 
     return (
       <svg {...common}>
         <rect x="6" y="6" width="36" height="36" rx="10" fill={color} />
-        <text x="24" y="33" textAnchor="middle" fontFamily="var(--font-jakarta), system-ui, sans-serif" fontWeight="800" fontSize="22" fill="#0c0d10">Lu</text>
+        <text x="24" y="33" textAnchor="middle" fontFamily="var(--font-jakarta), system-ui, sans-serif" fontWeight="800" fontSize="22" fill="#0e0e0e">Lu</text>
       </svg>
     );
   }

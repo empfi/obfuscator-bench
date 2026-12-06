@@ -21,12 +21,12 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#09090b",
-          color: "#f4f5f7",
+          background: "#0a0a0a",
+          color: "#f5f5f5",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 32, fontWeight: 700 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 10, background: "#f4f5f7" }} />
+          <div style={{ width: 36, height: 36, borderRadius: 10, background: "#f5f5f5" }} />
           {SITE.name}
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
