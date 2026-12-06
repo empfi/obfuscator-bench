@@ -11,7 +11,7 @@ import { PLATFORM_COLORS } from "@/components/ui/PlatformLogo";
 import { DiscordEmbed } from "@/components/seo/DiscordEmbed";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBench } from "@/data/bench-source";
-import { BENCHMARKS_HERO, benchmarksStructuredData, entriesFor, entryLabel, type BenchmarkEntry } from "@/data/benchmarks";
+import { BENCHMARKS_HERO, benchmarksStructuredData, entriesFor, entryHref, entryLabel, type BenchmarkEntry } from "@/data/benchmarks";
 import { CATEGORIES, findCategory, showsCenturion, type Category } from "@/data/categories";
 import { categoryFaq } from "@/data/faq";
 import { breadcrumbs } from "@/lib/seo";
@@ -29,7 +29,7 @@ function describe(cat: Category, all: readonly BenchmarkEntry[]) {
   const entries = entriesFor(all, cat.id);
   if (!entries.length) return cat.intro;
   const names = [...new Set(entries.map((e) => e.name))].slice(0, 4).join(", ");
-  return `Which ${cat.name} obfuscator is best? Open benchmark of ${entries.length} versions including ${names}, scored on protection, speed and output size. Top result: ${entryLabel(entries[0])} (${entries[0].score}).`;
+  return `Which ${cat.name} obfuscator is best? Open benchmark of ${entries.length} versions including ${names}, scored on protection, speed and variety. Top result: ${entryLabel(entries[0])} (${entries[0].score}).`;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -95,7 +95,7 @@ export default async function CategoryPage({ params }: PageProps) {
           showsCenturion(`/${cat.id}`) ? [] : [{ href: "/roblox", label: "See the Roblox ranking" }]
         }
       />
-      <Section id="ranking" title={BENCHMARKS_HERO.rankingHeading} subtitle={entries.length ? BENCHMARKS_HERO.rankingSub : "This benchmark has not run yet"}>
+      <Section id="ranking" title={BENCHMARKS_HERO.rankingHeading} subtitle={entries.length ? BENCHMARKS_HERO.rankingSub : "Not tested yet"}>
         {entries.length ? (
           <BenchmarkExplorer entries={entries} updatedLabel={when.updatedLabel} />
         ) : (
@@ -107,11 +107,11 @@ export default async function CategoryPage({ params }: PageProps) {
       </Section>
       {cat.id === "roblox" && <SponsorCard />}
       <ResultsSummary cat={cat} entries={entries} updated={when.updated} updatedLabel={when.updatedLabel} />
-      {cat.id === "roblox" && <MethodBlock />}
+      {cat.id === "roblox" && <MethodBlock reportHref={entries[0]?.report ? `${entryHref(entries[0])}/report` : undefined} />}
       <Faq items={categoryFaq(cat, bench.entries, when.updatedLabel)} subtitle={`About the ${cat.name} benchmark`} />
       <CtaBanner
-        title="Pick the obfuscator that fits your script"
-        subtitle={entries.length ? "Open any bar for the full category breakdown." : "Check back soon for the first results."}
+        title="Found one you like?"
+        subtitle={entries.length ? "Click any bar for its full breakdown." : "Nothing has been tested here yet. Check back soon."}
         href="#ranking"
         label="Back to the ranking"
       />

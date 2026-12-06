@@ -28,7 +28,7 @@
   .bm-radar .dot { fill: var(--c); stroke: #131313; stroke-width: 2; }
   .bm-radar text { fill: rgba(255, 255, 255, .6); font-size: 13px; font-weight: 600; }
   .bm-radar .val { fill: #f5f5f5; font-size: 13px; font-weight: 700; }
-  .bm-cats { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .08); }
+  .bm-cats { margin: 0; padding: 0; list-style: none; }
   .bm-cat:last-child { border-bottom: 0; }
   .bm-cat { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: .85rem 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
   .bm-cat-ic { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 10px; background: rgba(255, 255, 255, .05); color: var(--c); }

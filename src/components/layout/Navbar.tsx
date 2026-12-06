@@ -7,8 +7,6 @@ import { ArrowRight, List, X } from "@/components/icons";
 import { gsap } from "@/lib/gsap";
 import { usePresenceTween, useBodyScrollLock } from "@/lib/motion";
 import { PlatformLogo, PLATFORM_COLORS } from "@/components/ui/PlatformLogo";
-import { BENCHMARKS_HERO } from "@/data/benchmarks";
-import { showsCenturion } from "@/data/categories";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export function Navbar() {
@@ -58,7 +56,6 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const centurion = showsCenturion(pathname);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -80,13 +77,6 @@ export function Navbar() {
             </nav>
           </div>
 
-          <div className="desktop-nav-actions">
-            {centurion && (
-              <a href={BENCHMARKS_HERO.ctaHref} target="_blank" rel="sponsored noopener noreferrer" className="btn-nav-signup">
-                <span>{BENCHMARKS_HERO.cta}</span>
-              </a>
-            )}
-          </div>
 
           <button
             type="button"
@@ -122,12 +112,6 @@ export function Navbar() {
             ))}
           </nav>
           <Link href="/" data-lm-rise className="lm-home">Home <ArrowRight size={14} /></Link>
-          {centurion && <div className="landing-mobile-cta" data-lm-rise>
-            <a href={BENCHMARKS_HERO.ctaHref} target="_blank" rel="sponsored noopener noreferrer" className="lm-btn lm-btn-solid" style={{ gridColumn: "1 / -1" }}>
-              <span>{BENCHMARKS_HERO.cta}</span>
-              <ArrowRight size={17} />
-            </a>
-          </div>}
           </div>
         </div>
       )}

@@ -45,13 +45,13 @@ export default async function HomePage() {
       <MarketingHero
         art={"BENCH"}
         title="Open benchmarks for code obfuscators"
-        intro="Roblox, Luau and Lua obfuscators ranked on protection, speed and output size. Every tool gets the same tests, so you can check the numbers yourself."
+        intro="We run Roblox, Luau and Lua obfuscators through the same test and publish what we find, quotes included. No black box score. You can read how each one got its number."
         actions={[
           { href: "#benchmarks", label: "Choose a benchmark" },
         ]}
       />
 
-      <Section id="benchmarks" title="Pick a benchmark" subtitle="One page per kind of obfuscator">
+      <Section id="benchmarks" title="Pick a benchmark" subtitle="Start with the platform you write for">
         <CategoryGrid>
           {CATEGORIES.map((c) => {
             const top = entriesFor(entries, c.id)[0];
@@ -79,19 +79,19 @@ export default async function HomePage() {
         </CategoryGrid>
       </Section>
 
-      <Section title="Built to be checked" subtitle="Four rules behind every score">
+      <Section title="How we score" subtitle="Blind, and with receipts">
         <Steps items={METHOD_STEPS} />
       </Section>
 
-      <Section title="The Creators" subtitle="The people behind Obfuscator Bench">
+      <Section title="The Creators" subtitle="Who makes this">
         <Creators />
       </Section>
 
       <Faq items={homeFaq(entries)} />
 
       <CtaBanner
-        title="Pick the obfuscator that fits your script"
-        subtitle="Compare protection, speed and size side by side before you commit."
+        title="Still deciding?"
+        subtitle="Put them side by side, then read the reports behind the scores."
         href="/#benchmarks"
         label="Choose a benchmark"
       />

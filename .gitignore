@@ -43,3 +43,5 @@ next-env.d.ts
 # cloudflare
 /.open-next/
 /.wrangler/
+dist-data/
+public/roblox-samples/

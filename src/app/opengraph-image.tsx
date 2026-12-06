@@ -13,7 +13,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 28, width: "100%" }}>
           <div style={{ display: "flex", maxWidth: 980, fontSize: 96, fontWeight: 800, lineHeight: 1.02, letterSpacing: -3.5 }}>Open benchmarks for code obfuscators</div>
           <div style={{ display: "flex", maxWidth: 860, fontSize: 34, fontWeight: 500, lineHeight: 1.35, color: "#929292" }}>
-            Roblox, Luau and Lua obfuscators ranked on protection, speed and output size.
+            Roblox, Luau and Lua obfuscators ranked on protection, speed and variety.
           </div>
         </div>
       </OgFrame>

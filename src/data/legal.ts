@@ -141,7 +141,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
       {
         heading: "Independence of the results",
         paragraphs: [
-          "Referral links and ads never affect a score or a ranking. Every obfuscator in a category is tested on the same scripts and scored the same way. A tool with no referral link and no ad is ranked exactly like one with both.",
+          "Referral links and ads never affect a score or a ranking. Every obfuscator in a category is judged the same way. A tool with no referral link and no ad is ranked exactly like one with both.",
         ],
       },
       {

@@ -13,6 +13,10 @@ import { LockKeyholeIcon } from "@solar-icons/react/bold-duotone/lock-keyhole";
 import { ShieldIcon } from "@solar-icons/react/bold-duotone/shield";
 import { CupStarIcon } from "@solar-icons/react/bold-duotone/cup-star";
 import { BookIcon } from "@solar-icons/react/bold-duotone/book";
+import { DollarMinimalisticIcon } from "@solar-icons/react/bold-duotone/dollar-minimalistic";
+import { GiftIcon } from "@solar-icons/react/bold-duotone/gift";
+import { GitBranchIcon } from "@solar-icons/react/bold-duotone/git-branch";
+import { EyeClosedIcon } from "@solar-icons/react/bold-duotone/eye-closed";
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "ref"> {
   size?: number | string;
@@ -54,6 +58,10 @@ export const Layers = wrap(LayersIcon as never, "Layers");
 export const House = wrap(HomeIcon as never, "House");
 export const List = wrap(HamburgerMenuIcon as never, "List");
 export const Trophy = wrap(CupStarIcon as never, "Trophy");
+export const Dollar = wrap(DollarMinimalisticIcon as never, "Dollar");
+export const Gift = wrap(GiftIcon as never, "Gift");
+export const GitBranch = wrap(GitBranchIcon as never, "GitBranch");
+export const EyeClosed = wrap(EyeClosedIcon as never, "EyeClosed");
 export const BookOpen = wrap(BookIcon as never, "BookOpen");
 
 export const CATEGORY_ICONS = { Lightning, Shield, LockKey, Cpu, Code, Layers } as const;

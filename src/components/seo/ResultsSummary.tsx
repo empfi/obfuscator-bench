@@ -16,11 +16,11 @@ export function ResultsSummary({ cat, entries, updated, updatedLabel }: { cat: C
         </span>
       </h2>
       <p className="mk-prose results-answer">
-        <strong>{entryLabel(first)}</strong> has the highest score in the {cat.name} obfuscator benchmark with {first.score} points
-        {second && <>, followed by {entryLabel(second)} ({second.score})</>}
+        <strong>{entryLabel(first)}</strong> comes out on top of the {cat.name} obfuscator benchmark with {first.score} points
+        {second && <>, ahead of {entryLabel(second)} ({second.score})</>}
         {third && <> and {entryLabel(third)} ({third.score})</>}.
-        {bestFree && <> The best free or open source option is {entryLabel(bestFree)} with {bestFree.score}.</>} Every obfuscator is
-        tested on the same scripts and scored on speed, protection, anti-tamper, VM strength, tooling resistance and output size.
+        {bestFree && <> The best free or open source pick is {entryLabel(bestFree)} with {bestFree.score}.</>} Claude read three protected builds
+        of every obfuscator, blind, and scored speed, protection, anti-tamper, VM strength, tooling resistance and variety.
       </p>
       <div className="results-table-wrap">
         <table className="results-table">

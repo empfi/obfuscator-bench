@@ -1,123 +1,600 @@
 {
   "updated": "2026-12-06",
+  "rubric": "agent-2",
   "entries": [
-    {
-      "id": "luraph-15-0",
-      "name": "Luraph",
-      "version": "v15.0",
-      "kind": "Paid",
-      "score": 50.9
-    },
-    {
-      "id": "luraph-15-1",
-      "name": "Luraph",
-      "version": "v15.1",
-      "kind": "Paid",
-      "score": 50.0
-    },
     {
       "id": "luraph-15-2",
       "name": "Luraph",
       "version": "v15.2",
       "kind": "Paid",
-      "score": 49.7
-    },
-    {
-      "id": "centurion-26-2",
-      "name": "Centurion",
-      "version": "26.2",
-      "kind": "Paid",
-      "score": 49.5,
-      "url": "https://centurion.best/login",
-      "referral": true
+      "score": 58.1,
+      "url": "https://lura.ph",
+      "details": {
+        "scores": {
+          "speed": 2.3,
+          "protection": 10,
+          "antitamper": 4,
+          "vm": 8,
+          "tooling": 8,
+          "variety": 6.1
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "30x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "125"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "centurion-6-3-4",
       "name": "Centurion",
       "version": "v6.3.4",
       "kind": "Paid",
-      "score": 49.5,
-      "url": "https://centurion.best/login",
-      "referral": true
+      "score": 58.1,
+      "url": "https://centurion.best/upgrade?ref=luaprotect",
+      "referral": true,
+      "details": {
+        "scores": {
+          "speed": 2,
+          "protection": 10,
+          "antitamper": 4,
+          "vm": 8,
+          "tooling": 8,
+          "variety": 7.6
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "34x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "199"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "centurion-26-1",
       "name": "Centurion",
       "version": "26.1",
       "kind": "Paid",
-      "score": 47.7,
-      "url": "https://centurion.best/login",
-      "referral": true
+      "score": 57.9,
+      "url": "https://centurion.best/upgrade?ref=luaprotect",
+      "referral": true,
+      "details": {
+        "scores": {
+          "speed": 2.1,
+          "protection": 10,
+          "antitamper": 4,
+          "vm": 8,
+          "tooling": 7.5,
+          "variety": 7.7
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "32x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "187"
+          }
+        ]
+      },
+      "report": true
+    },
+    {
+      "id": "centurion-26-2",
+      "name": "Centurion",
+      "version": "26.2",
+      "kind": "Paid",
+      "score": 57.3,
+      "url": "https://centurion.best/upgrade?ref=luaprotect",
+      "referral": true,
+      "details": {
+        "scores": {
+          "speed": 2.1,
+          "protection": 10,
+          "antitamper": 4,
+          "vm": 8,
+          "tooling": 7.1,
+          "variety": 7.5
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "31x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "127"
+          }
+        ]
+      },
+      "report": true
+    },
+    {
+      "id": "luraph-15-1",
+      "name": "Luraph",
+      "version": "v15.1",
+      "kind": "Paid",
+      "score": 56.6,
+      "url": "https://lura.ph",
+      "details": {
+        "scores": {
+          "speed": 2.3,
+          "protection": 10,
+          "antitamper": 4,
+          "vm": 7,
+          "tooling": 7.8,
+          "variety": 5.8
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "28x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "123"
+          }
+        ]
+      },
+      "report": true
+    },
+    {
+      "id": "luraph-15-0",
+      "name": "Luraph",
+      "version": "v15.0",
+      "kind": "Paid",
+      "score": 55.9,
+      "url": "https://lura.ph",
+      "details": {
+        "scores": {
+          "speed": 1.8,
+          "protection": 9,
+          "antitamper": 4,
+          "vm": 8,
+          "tooling": 8,
+          "variety": 7.5
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "37x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "152"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "wynfuscate-2026q3",
       "name": "wYnFuscate",
       "version": "2026Q3",
       "kind": "Free",
-      "score": 45.6
+      "score": 53.2,
+      "url": "https://wynfuscate.com/",
+      "details": {
+        "scores": {
+          "speed": 0.8,
+          "protection": 9.3,
+          "antitamper": 10,
+          "vm": 6.5,
+          "tooling": 5.5,
+          "variety": 4.9
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "61x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "131"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "luraph-14-9",
       "name": "Luraph",
       "version": "v14.9",
       "kind": "Paid",
-      "score": 39.3
-    },
-    {
-      "id": "lps-v2",
-      "name": "LPS",
-      "version": "v2",
-      "kind": "Paid",
-      "score": 38.4
+      "score": 44.3,
+      "url": "https://lura.ph",
+      "details": {
+        "scores": {
+          "speed": 1.3,
+          "protection": 7,
+          "antitamper": 10,
+          "vm": 6,
+          "tooling": 1.5,
+          "variety": 2.2
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "1 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "28x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "122"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "luraph-14-7",
       "name": "Luraph",
       "version": "v14.7",
       "kind": "Paid",
-      "score": 37.4
+      "score": 42.4,
+      "url": "https://lura.ph",
+      "details": {
+        "scores": {
+          "speed": 1.3,
+          "protection": 6.7,
+          "antitamper": 8,
+          "vm": 5.8,
+          "tooling": 1.8,
+          "variety": 3.4
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "28x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "118"
+          }
+        ]
+      },
+      "report": true
+    },
+    {
+      "id": "lps-v2",
+      "name": "LPS",
+      "version": "v2",
+      "kind": "Paid",
+      "score": 40.1,
+      "details": {
+        "scores": {
+          "speed": 1.1,
+          "protection": 6.3,
+          "antitamper": 10,
+          "vm": 5.5,
+          "tooling": 2,
+          "variety": 3.3
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "1 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "34x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "88"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "moonveil-2-0-26",
       "name": "MoonVeil",
       "version": "2.0.26",
       "kind": "Paid",
-      "score": 37.0
+      "score": 39,
+      "url": "https://moonveil.cc/",
+      "details": {
+        "scores": {
+          "speed": 1.6,
+          "protection": 6.7,
+          "antitamper": 4,
+          "vm": 6,
+          "tooling": 4.2,
+          "variety": 2.5
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "28x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "401"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "luraph-14-8",
       "name": "Luraph",
       "version": "v14.8",
       "kind": "Paid",
-      "score": 30.3
+      "score": 33.6,
+      "url": "https://lura.ph",
+      "details": {
+        "scores": {
+          "speed": 1.2,
+          "protection": 5.7,
+          "antitamper": 4,
+          "vm": 5.5,
+          "tooling": 2.5,
+          "variety": 2.7
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "0 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "28x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "153"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "ironbrew-3-v0-248",
       "name": "IronBrew 3",
       "version": "v0.248",
       "kind": "Open",
-      "score": 26.0
+      "score": 26,
+      "url": "https://github.com/Herrtt/ironbrew3",
+      "details": {
+        "scores": {
+          "speed": 0.6,
+          "protection": 4,
+          "antitamper": 4,
+          "vm": 6.5,
+          "tooling": 1.8,
+          "variety": 2.9
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "3 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "53x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "60"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "prometheus-strong",
       "name": "Prometheus",
       "version": "Strong",
       "kind": "Open",
-      "score": 24.2
+      "score": 24.9,
+      "url": "https://github.com/prometheus-lua/Prometheus",
+      "details": {
+        "scores": {
+          "speed": 2.1,
+          "protection": 6,
+          "antitamper": 3,
+          "vm": 2,
+          "tooling": 0.8,
+          "variety": 1.3
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "3 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "4x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "265"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "luaobfuscator-vm",
       "name": "LuaObfuscator",
       "version": "VM",
       "kind": "Free",
-      "score": 23.2
+      "score": 24.2,
+      "url": "https://luaobfuscator.com/",
+      "details": {
+        "scores": {
+          "speed": 1,
+          "protection": 4.7,
+          "antitamper": 4.3,
+          "vm": 4.5,
+          "tooling": 1,
+          "variety": 1.5
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "3 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "26x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "95"
+          }
+        ]
+      },
+      "report": true
     },
     {
       "id": "ironbrew-1",
       "name": "IronBrew",
       "version": "1",
       "kind": "Open",
-      "score": 22.4
+      "score": 23.1,
+      "url": "https://ironbrew1.com/",
+      "details": {
+        "scores": {
+          "speed": 0.5,
+          "protection": 3.7,
+          "antitamper": 4,
+          "vm": 5.7,
+          "tooling": 1.2,
+          "variety": 2.4
+        },
+        "stats": [
+          {
+            "label": "Samples judged",
+            "value": "3"
+          },
+          {
+            "label": "Programs recovered",
+            "value": "3 of 3"
+          },
+          {
+            "label": "Runtime slowdown",
+            "value": "54x"
+          },
+          {
+            "label": "VM handlers",
+            "value": "224"
+          }
+        ]
+      },
+      "report": true
     }
   ]
 }

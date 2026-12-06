@@ -10,7 +10,7 @@ export async function GET() {
     "",
     `> ${SITE.description}`,
     "",
-    `Scores are produced with one method for every obfuscator: speed, protection, anti-tamper, VM strength, tooling resistance and output size are scored separately and summed. Results last updated ${updatedLabel}.`,
+    `Scores are produced with one method for every obfuscator: speed, protection, anti-tamper, VM strength, tooling resistance and variety are scored separately and weighted into one score. Results last updated ${updatedLabel}.`,
     "",
     "## Benchmarks",
     ...CATEGORIES.map((c) => `- [${c.title}](${SITE.url}/${c.id}): ${c.intro}${c.live ? "" : " (coming soon)"}`),

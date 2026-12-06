@@ -1,6 +1,6 @@
 # Obfuscator Bench: open obfuscator benchmarks for Roblox, Luau and Lua
 
-[**obfuscator.tech**](https://obfuscator.tech) ranks code obfuscators by how well they protect a script. Every tool is tested on the same scripts and scored the same way, so you can compare **Luraph, Centurion, Moonveil, Prometheus, IronBrew, wYnFuscate, LPS** and more side by side, free and paid.
+[**obfuscator.tech**](https://obfuscator.tech) ranks code obfuscators by how well they protect a script. An AI judge reads each tool's protected output, quotes the lines behind every finding and scores it the same way, so you can compare **Luraph, Centurion, Moonveil, Prometheus, IronBrew, wYnFuscate, LPS** and more side by side, free and paid.
 
 **Live rankings:** [Roblox obfuscator benchmark](https://obfuscator.tech/roblox) · [Luau](https://obfuscator.tech/luau) (coming soon) · [Lua](https://obfuscator.tech/lua) (coming soon)
 
@@ -18,10 +18,10 @@ Roblox Luau obfuscators including Luraph, Centurion, Moonveil, Prometheus, IronB
 
 ## How the scoring works
 
-1. **One fixed corpus.** Every obfuscator in a category protects the same set of scripts: tight loops, string work, tables, closures and the platform's own APIs.
-2. **Six categories.** Speed, protection, anti-tamper, VM strength, tooling resistance and output size.
-3. **Summed, not averaged.** Category points add up to the overall score.
-4. **Reproducible.** Versions, settings and tests are published so every number can be re-run and challenged.
+1. **Judged blind.** Claude reads three protected builds of each obfuscator without the original script and has to work out how they are protected.
+2. **Quotes or it does not count.** Every finding points at a line in the file, and a checker rejects any quote that is not really there.
+3. **Six axes.** Speed, protection, anti-tamper, VM strength, tooling resistance and variety, each out of 10 and weighted into one score.
+4. **All of it is public.** Every sample, quote and note is on the obfuscator's report page.
 
 ## Built for people and for search
 

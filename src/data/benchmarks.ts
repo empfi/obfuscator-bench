@@ -13,6 +13,7 @@ export interface BenchmarkEntry {
   score: number;
   url?: string;
   referral?: boolean;
+  report?: boolean;
   details?: {
     scores: Record<string, number>;
     stats?: { label: string; value: string }[];
@@ -45,28 +46,26 @@ export const colorFor = (e: BenchmarkEntry) => FAMILY_COLORS[e.name] ?? "#ababab
 export const BENCHMARKS_HERO = {
   title: "Roblox Luau obfuscator benchmarks",
   intro:
-    "Every popular Luau obfuscator ranked by how well it protects a script. Compare Luraph, Centurion, Moonveil, Prometheus and more, free and paid, side by side.",
+    "Every popular Luau obfuscator we could get our hands on, ranked by how well it protects a script. Luraph, Centurion, MoonVeil, Prometheus and the rest, free and paid.",
   cta: "Try Centurion free",
-  ctaHref: "https://centurion.best/login",
+  ctaHref: "https://centurion.best/upgrade?ref=luaprotect",
   rankingHeading: "Ranking",
-  rankingSub: "Best overall score first, one colour per obfuscator",
+  rankingSub: "Highest score first",
 };
 
 export const BENCHMARK_METHOD = {
   heading: "How we score",
-  sub: "Open, so you can run it yourself",
+  sub: "Blind, and with receipts",
   text:
-    "Every score comes from one benchmark that anyone can read and run against any obfuscator. The source will be published on GitHub, with the tests, the scoring and the results for each version listed above.",
-  cta: "View the benchmark on GitHub",
-  soon: "Coming soon",
-  repoUrl: "",
+    "Claude reads what each obfuscator produces without ever seeing the original script, and has to work out how it is protected. Every finding has to quote the file, and a checker throws out any quote that is not really there. All of it sits on each obfuscator's report page.",
+  cta: "Read the top report",
 };
 
 export const METHOD_STEPS = [
-  { title: "One fixed corpus", desc: "Every obfuscator in a category protects the same set of scripts: tight loops, string work, tables, closures and the platform's own APIs." },
-  { title: "Six categories", desc: "Speed, protection, anti-tamper, VM strength, tooling resistance and output size are each scored on their own." },
-  { title: "Summed, not averaged", desc: "Category points add up to the overall score, so a tool cannot hide a weak category behind a strong one." },
-  { title: "Reproducible", desc: "Versions, settings and tests are published so every number can be re-run and challenged." },
+  { title: "A blind read", desc: "Claude gets the protected file and nothing else. No original script, no hints. It has to work out how the thing is built and whether it can tell what the script does." },
+  { title: "Receipts for everything", desc: "Each finding points at a real line in the file. A checker looks for every quote, and anything it cannot find gets thrown out." },
+  { title: "Three builds, six scores", desc: "We protect the same script three times and score speed, protection, anti-tamper, VM strength, tooling resistance and variety out of 10. Speed counts the most." },
+  { title: "Read it yourself", desc: "The samples, quotes and notes are on each obfuscator's report page. If a score looks off, you can see exactly where it came from." },
 ] as const;
 
 export const benchmarksStructuredData = (entries: readonly BenchmarkEntry[], updated: string, category: CategoryId, name: string, description: string) => ({
@@ -86,17 +85,17 @@ export const benchmarksStructuredData = (entries: readonly BenchmarkEntry[], upd
   })),
 });
 
-export const CATEGORY_MAX = 12;
+export const CATEGORY_MAX = 10;
 
 export type CategoryIcon = "Lightning" | "Shield" | "LockKey" | "Cpu" | "Code" | "Layers";
 
 export const BENCHMARK_CATEGORIES: readonly { id: string; title: string; icon: CategoryIcon; desc: string }[] = [
-  { id: "speed", title: "Speed", icon: "Lightning", desc: "Load time and the runtime overhead added by the protection." },
-  { id: "protection", title: "Protection", icon: "Shield", desc: "How much of the payload and its guards survive a serious deobfuscation attempt." },
-  { id: "antitamper", title: "Anti-tamper", icon: "LockKey", desc: "Integrity checks and environment gates: what the script does once it is tampered with." },
-  { id: "vm", title: "VM strength", icon: "Cpu", desc: "Depth of the virtual machine: custom opcodes, dispatch and bytecode encoding." },
-  { id: "tooling", title: "Tooling resistance", icon: "Code", desc: "How well the output holds up against automated lifters, devirtualizers and dumpers." },
-  { id: "size", title: "Size & variety", icon: "Layers", desc: "Output size compared with the original script, and how much two builds differ." },
+  { id: "speed", title: "Speed", icon: "Lightning", desc: "How fast it loads and how much overhead it adds." },
+  { id: "protection", title: "Protection", icon: "Shield", desc: "How well the code and its guards hold up if someone tries to reverse it." },
+  { id: "antitamper", title: "Anti-tamper", icon: "LockKey", desc: "Integrity checks and environment traps that catch tampering." },
+  { id: "vm", title: "VM strength", icon: "Cpu", desc: "How complex the VM is: custom opcodes, dispatch and bytecode encoding." },
+  { id: "tooling", title: "Tooling resistance", icon: "Code", desc: "How well it holds up against lifters, devirtualizers and dumpers." },
+  { id: "variety", title: "Variety", icon: "Layers", desc: "How much two builds of the same script actually differ." },
 ];
 
 export interface EntryDetails {

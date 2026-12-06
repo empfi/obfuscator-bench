@@ -190,9 +190,12 @@ section[id] {
   color: rgba(255, 255, 255, 0.5);
 }
 .entry-score {
+  position: relative;
+  z-index: 1;
   margin-left: auto;
   text-align: right;
   line-height: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
 }
 .entry-score b {
   font-size: clamp(3rem, 6vw, 4.5rem);
@@ -204,7 +207,7 @@ section[id] {
   display: block;
   margin-top: 0.4rem;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.78);
 }
 .entry-actions {
   display: flex;
@@ -259,3 +262,20 @@ section[id] {
   color: inherit;
 }
 
+
+@media (max-width: 640px) {
+  .entry-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .entry-head .bm-mlogo { width: 3.5rem; height: 3.5rem; }
+  .entry-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .rp-hero .entry-title span { display: block; }
+  .entry-score { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .6rem; margin: 0; text-align: left; }
+  .entry-score b { font-size: 3rem; }
+  .entry-score small { margin: 0; }
+  .entry-hero .crumbs:has(.entry-meta) { flex-wrap: wrap; }
+  .entry-summary { font-size: 1rem; line-height: 1.6; }
+  .entry-actions { margin-top: 1.5rem; }
+}
+
+@media (max-width: 820px) {
+  .mk-section.entry-hero { padding-top: 6.5rem; }
+}

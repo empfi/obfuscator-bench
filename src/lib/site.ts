@@ -4,7 +4,7 @@ export const SITE = {
   name: "Obfuscator Bench",
   tagline: "Open obfuscator benchmarks",
   description:
-    "Independent, reproducible obfuscator benchmarks for Roblox, Luau and Lua. Compare Luraph, Centurion, Moonveil, Prometheus and more on protection, speed and size.",
+    "Roblox, Luau and Lua obfuscators tested by an AI that reads the protected code and quotes what it finds. See how Luraph, Centurion, MoonVeil, Prometheus and others compare, with every finding public.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://obfuscator.tech").replace(/\/$/, ""),
   locale: "en_US",
   year: 2026,

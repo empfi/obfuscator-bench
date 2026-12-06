@@ -94,6 +94,7 @@ export function DetailModal({ entry, onClose }: DetailModalProps) {
           <span>{details && <>Strongest at <b>{details.strongest.title}</b>, weakest at <b>{details.weakest.title}</b>.</>}</span>
           <span style={{ display: "flex", flexWrap: "wrap", gap: ".75rem" }}>
             <Link className="mk-btn mk-btn-secondary" href={`/${entry.category}/${entry.id}`}>Full breakdown</Link>
+            {entry.report && <Link className="mk-btn mk-btn-secondary" href={`/${entry.category}/${entry.id}/report`}>Report</Link>}
             {entry.url && (
               <a
                 className="mk-btn mk-btn-primary"

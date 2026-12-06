@@ -18,7 +18,7 @@ export const CATEGORIES: readonly Category[] = [
     seoTitle: "Best Roblox Obfuscators 2026: Ranking",
     title: "Roblox Luau obfuscator benchmarks",
     intro:
-      "Every popular Luau obfuscator ranked by how well it protects a script. Compare Luraph, Centurion, Moonveil, Prometheus and more, free and paid, side by side.",
+      "Every popular Luau obfuscator we could get our hands on, ranked by how well it protects a script. Luraph, Centurion, MoonVeil, Prometheus and the rest, free and paid.",
     live: true,
   },
   {
@@ -27,7 +27,7 @@ export const CATEGORIES: readonly Category[] = [
     blurb: "Obfuscators for Luau, the typed Lua dialect",
     seoTitle: "Best Luau Obfuscators 2026: Ranking",
     title: "Luau obfuscator benchmarks",
-    intro: "Obfuscators for Luau, scored on protection, speed and output size with the same method as every other category.",
+    intro: "Luau obfuscators, tested the same way as the Roblox ones. Results are on the way.",
     live: false,
   },
   {
@@ -36,7 +36,7 @@ export const CATEGORIES: readonly Category[] = [
     blurb: "Obfuscators for standard Lua 5.x",
     seoTitle: "Best Lua Obfuscators 2026: Ranking",
     title: "Lua obfuscator benchmarks",
-    intro: "Obfuscators for plain Lua 5.1 to 5.4, scored on protection, speed and output size with the same method as every other category.",
+    intro: "Plain Lua 5.1 to 5.4 obfuscators, tested the same way. Results are on the way.",
     live: false,
   },
 ];

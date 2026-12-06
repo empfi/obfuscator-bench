@@ -12,7 +12,7 @@ export interface BenchData {
 }
 
 const KINDS: readonly EntryKind[] = ["Paid", "Free", "Open", "Private"];
-const DETAIL_IDS = ["speed", "protection", "antitamper", "vm", "tooling", "size"];
+const DETAIL_IDS = ["speed", "protection", "antitamper", "vm", "tooling", "variety"];
 
 function parseEntry(raw: unknown, category: CategoryId): BenchmarkEntry | null {
   if (!raw || typeof raw !== "object") return null;
@@ -29,6 +29,7 @@ function parseEntry(raw: unknown, category: CategoryId): BenchmarkEntry | null {
   };
   if (typeof r.url === "string") entry.url = r.url;
   if (r.referral === true) entry.referral = true;
+  if (r.report === true) entry.report = true;
   const d = r.details as { scores?: Record<string, unknown>; stats?: unknown } | undefined;
   if (d && d.scores && typeof d.scores === "object") {
     const scores: Record<string, number> = {};

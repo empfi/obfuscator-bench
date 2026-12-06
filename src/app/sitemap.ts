@@ -17,5 +17,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
+    ...entries.filter((e) => e.report).map((e) => ({
+      url: `${SITE.url}${entryHref(e)}/report`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
   ];
 }

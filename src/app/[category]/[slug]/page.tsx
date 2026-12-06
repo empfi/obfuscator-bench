@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FamilyLogo } from "@/components/bench/FamilyLogo";
+import { Reveal } from "@/components/ui/Reveal";
+import { EntryHints } from "@/components/bench/EntryHints";
 import { EntryBreakdown } from "@/components/bench/EntryBreakdown";
 import { ArrowSquareOut } from "@/components/icons";
 import { AsciiArt } from "@/components/ui/AsciiArt";
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cat = findCategory(p.category);
   if (!entry || !cat) return {};
   const title = `${entryLabel(entry)} Benchmark Score: ${entry.score}`;
-  const description = `${entryLabel(entry)} scores ${entry.score} in the ${cat.title.replace(" benchmarks", "")} benchmark. See speed, protection, anti-tamper, VM strength, tooling resistance and size results.`;
+  const description = `${entryLabel(entry)} scored ${entry.score} in the ${cat.title.replace(" benchmarks", "")} benchmark. Speed, protection, anti-tamper, VM strength, tooling resistance and variety.`;
   return {
     title,
     description,
@@ -58,9 +60,9 @@ export default async function ObfuscatorPage({ params }: PageProps) {
   const external = entry.url && /^https?:\/\//.test(entry.url);
 
   const leader = siblings[0];
-  const summary = `${entryLabel(entry)} scores ${entry.score} in the ${cat.name} obfuscator benchmark and ranks #${rank} of ${siblings.length}${
-    rank > 1 ? `, behind ${entryLabel(leader)} at ${leader.score}` : ", the highest score tested"
-  }. It is a ${entry.kind.toLowerCase()} obfuscator, scored on speed, protection, anti-tamper, VM strength, tooling resistance and output size.`;
+  const summary = `${entryLabel(entry)} scored ${entry.score} in the ${cat.name} benchmark — #${rank} out of ${siblings.length}${
+    rank > 1 ? `, behind ${entryLabel(leader)} at ${leader.score}` : ", the highest we tested"
+  }. It's a ${entry.kind.toLowerCase()} obfuscator.`;
   const faq = [
     { q: `How good is ${entryLabel(entry)}?`, a: summary },
     { q: `Is ${entryLabel(entry)} free?`, a: `${entryLabel(entry)} is listed as ${entry.kind.toLowerCase()} in the ${cat.name} benchmark.` },
@@ -81,7 +83,7 @@ export default async function ObfuscatorPage({ params }: PageProps) {
   };
 
   return (
-    <>
+    <Reveal>
       <JsonLd data={structuredData} />
       <DiscordEmbed
         path={entryHref(entry)}
@@ -95,10 +97,11 @@ export default async function ObfuscatorPage({ params }: PageProps) {
         ]}
       />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: cat.name, path: `/${cat.id}` }, { name: entryLabel(entry), path: entryHref(entry) }])} />
-      <section className="mk-section entry-hero has-art" style={{ "--c": colorFor(entry) } as React.CSSProperties}>
+      <section data-rv-list className="mk-section entry-hero has-art" style={{ "--c": colorFor(entry) } as React.CSSProperties}>
         <AsciiArt art={entry.name} color={colorFor(entry)} />
         <p className="crumbs">
-          <Link href={`/${cat.id}`}>{cat.name}</Link> / {entry.name}
+          <span><Link href={`/${cat.id}`}>{cat.name}</Link> / {entry.name}</span>
+          <EntryHints kind={entry.kind} rank={rank} total={siblings.length} />
         </p>
         <div className="entry-head">
           <FamilyLogo className="bm-mlogo" src={logo} size={72} name={entry.name} color={colorFor(entry)} />
@@ -107,10 +110,6 @@ export default async function ObfuscatorPage({ params }: PageProps) {
               {entry.name}
               {entry.version && <span> {entry.version}</span>}
             </h1>
-            <p className="entry-meta">
-              <span className="bm-tag">{entry.kind}</span>
-              <span className="bm-tag">Rank #{rank} of {siblings.length}</span>
-            </p>
           </div>
           <div className="entry-score"><b>{entry.score}</b><small>Overall score</small></div>
         </div>
@@ -127,12 +126,13 @@ export default async function ObfuscatorPage({ params }: PageProps) {
               {entry.referral && <span className="bm-ref">Referral</span>}
             </a>
           )}
+          {entry.report && <Link className="mk-btn mk-btn-secondary" href={`${entryHref(entry)}/report`}>Report</Link>}
           <Link className="mk-btn mk-btn-secondary" href={`/${cat.id}`}>Compare all</Link>
         </div>
       </section>
 
       {details && (
-        <section className="mk-section" aria-label={`${entry.name} score breakdown`} style={{ "--c": colorFor(entry) } as React.CSSProperties}>
+        <section data-rv className="mk-section" aria-label={`${entry.name} score breakdown`} style={{ "--c": colorFor(entry) } as React.CSSProperties}>
           <EntryBreakdown entry={entry} details={details} />
           <p className="bm-note">
             Strongest at <b>{details.strongest.title}</b>, weakest at <b>{details.weakest.title}</b>.
@@ -142,6 +142,6 @@ export default async function ObfuscatorPage({ params }: PageProps) {
 
       <Faq items={faq} subtitle={`About ${entryLabel(entry)}`} />
       <CtaBanner title="See how it stacks up" subtitle="Every obfuscator, scored the same way." href={`/${cat.id}`} label="Open the ranking" />
-    </>
+    </Reveal>
   );
 }
