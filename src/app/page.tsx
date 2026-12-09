@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { FamilyLogo } from "@/components/bench/FamilyLogo";
 import { ArrowRight } from "@/components/icons";
 import { CategoryGrid } from "@/components/marketing/CategoryGrid";
-import { Creators } from "@/components/marketing/Creators";
 import { CtaBanner, MarketingHero, Section, Steps } from "@/components/marketing/MarketingKit";
 import { PLATFORM_COLORS, PlatformLogo } from "@/components/ui/PlatformLogo";
 import { Faq } from "@/components/seo/Faq";
@@ -107,10 +106,6 @@ export default async function HomePage() {
           </a>
           .
         </p>
-      </Section>
-
-      <Section title="The Creators" subtitle="Who makes this">
-        <Creators />
       </Section>
 
       <Faq items={homeFaq(entries)} />

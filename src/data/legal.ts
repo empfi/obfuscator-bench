@@ -49,7 +49,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
         heading: "Third-party content and links",
         paragraphs: [
           "Some pages show a partner placement whose image is loaded from the partner's server (media.luaprotect.dev). When it loads, your browser connects to that server, which can see your IP address, like any other website you visit.",
-          "Links to other sites, such as obfuscator vendors, partners and our creators, take you away from Obfuscator Bench. Their own privacy policies apply once you leave.",
+          "Links to external sites, including obfuscator vendors and partners, take you away from Obfuscator Bench. Their own privacy policies apply once you leave.",
           "When someone shares a link to this site in a chat app, that app fetches our page to build a preview. That request comes from the app, not from you.",
         ],
       },
