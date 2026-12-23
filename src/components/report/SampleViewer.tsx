@@ -95,7 +95,7 @@ export function SampleViewer({ category, id, target, onClose }: Props) {
         <header className="rp-vhead">
           <div>
             <h3>{target.file}</h3>
-            <p>{text ? `${formatBytes(total)} · characters ${start.toLocaleString("en-US")} to ${end.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}` : error ? "Could not load the file" : "Loading"}</p>
+            <p>{text ? `${formatBytes(total)}, characters ${start.toLocaleString("en-US")} to ${end.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}` : error ? "Could not load the file" : "Loading"}</p>
           </div>
           <a className="rp-raw" href={url} target="_blank" rel="noopener noreferrer">Open raw</a>
           <button ref={closeRef} type="button" className="bm-close" aria-label="Close" onClick={onClose}>

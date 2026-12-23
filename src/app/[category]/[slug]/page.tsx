@@ -1,3 +1,5 @@
+import { guides, guideMetadata, productSlug } from "@/data/guides";
+import { GuidePage } from "@/components/bench/GuidePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,12 +34,14 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const p = await params;
   const { entries } = await getBench();
+  const guide = guides(entries).find(g => g.path === `/${p.category}/${p.slug}`);
+  if (guide) return guideMetadata(guide);
   const entry = findEntry(entries, p.category, p.slug);
   const cat = findCategory(p.category);
   if (!entry || !cat) return {};
   const leader = entriesFor(entries, cat.id)[0];
   const title = `${entryLabel(entry)} ${cat.name} Obfuscator Benchmark (${entry.score}/100)`;
-  const description = `${entryLabel(entry)} scored ${entry.score}/100 in the ${cat.title.replace(" benchmarks", "")} benchmark. Speed, protection, anti-tamper, VM strength, tooling resistance and variety.`;
+  const description = `${entryLabel(entry)} scored ${entry.score}/100 in the ${cat.name} benchmark. Speed, protection, anti-tamper, VM strength, tooling resistance and variety.`;
   const keywords = [
     entry.name,
     entryLabel(entry),
@@ -60,9 +64,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ObfuscatorPage({ params }: PageProps) {
   const p = await params;
   const bench = await getBench();
+  const pages = guides(bench.entries);
+  const guide = pages.find(g => g.path === `/${p.category}/${p.slug}`);
+  if (guide) return <GuidePage guide={guide} bench={bench} />;
   const entry = findEntry(bench.entries, p.category, p.slug);
   const cat = findCategory(p.category);
   if (!entry || !cat) notFound();
+  const product = pages.find(g => g.kind === "product" && g.path === `/${cat.id}/${productSlug(entry.name)}`);
   const siblings = entriesFor(bench.entries, cat.id);
   const when = bench.byCategory[cat.id] ?? { updated: bench.updated, updatedLabel: bench.updatedLabel };
 
@@ -160,7 +168,7 @@ export default async function ObfuscatorPage({ params }: PageProps) {
       <section data-rv-list className="mk-section entry-hero has-art" style={{ "--c": colorFor(entry) } as React.CSSProperties}>
         <AsciiArt art={entry.name} color={colorFor(entry)} />
         <p className="crumbs">
-          <span><Link href={`/${cat.id}`}>{cat.name}</Link> / {entry.name}</span>
+          <span><Link href={`/${cat.id}`}>{cat.name}</Link> / {product ? <Link href={product.path}>{entry.name}</Link> : entry.name}</span>
           <EntryHints kind={entry.kind} rank={rank} total={siblings.length} />
         </p>
         <div className="entry-head">

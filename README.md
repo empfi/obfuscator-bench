@@ -2,13 +2,23 @@
 
 [**obfuscator.tech**](https://obfuscator.tech) ranks code obfuscators by how well they protect a script. An AI judge reads each tool's protected output, quotes the lines behind every finding and scores it the same way, so you can compare **Luraph, Centurion, Moonveil, Prometheus, IronBrew, wYnFuscate, LPS** and more side by side, free and paid.
 
-**Live rankings:** [Roblox obfuscator benchmark](https://obfuscator.tech/roblox) · [Luau](https://obfuscator.tech/luau) (coming soon) · [Lua](https://obfuscator.tech/lua) (coming soon)
+**Live rankings:** [Roblox obfuscator benchmark](https://obfuscator.tech/roblox) | [Luau](https://obfuscator.tech/luau) (coming soon) | [Lua](https://obfuscator.tech/lua) (coming soon)
+
+Compare [Luraph vs Centurion](https://obfuscator.tech/compare/luraph-vs-centurion), [Luraph vs MoonVeil](https://obfuscator.tech/compare/luraph-vs-moonveil) or [Centurion vs MoonVeil](https://obfuscator.tech/compare/centurion-vs-moonveil). Browse [free and open-source results](https://obfuscator.tech/roblox/free) and [how scoring works](https://obfuscator.tech/methodology).
+
+Subscribe to [benchmark updates](https://obfuscator.tech/updates.xml) for newly tested versions. Product reviews include Markdown for a live score badge.
+
+## Search indexing
+
+Set `GOOGLE_SITE_VERIFICATION` to the content value of the Search Console HTML tag when using URL-prefix verification. Verify ownership in Search Console and submit `https://obfuscator.tech/sitemap.xml`. Use URL Inspection on the homepage and Roblox ranking to check the live Google fetch. Check Cloudflare security events for blocks if the fetch fails.
+
+Run `node scripts/check-seo.mjs http://localhost:3000` against a running production build to verify sitemap URLs, canonical links, category indexing, RSS and badges.
 
 ## What it does
 
 - **Ranks obfuscators by overall score.** Each version of each tool gets one score, so you can see at a glance which Roblox obfuscator is the strongest, and how a new release compares with the last one.
 - **Compares free, paid and open source tools.** Filter the ranking by price, switch between a bar chart and a leaderboard, and open any result for its full breakdown.
-- **Scores six categories.** Speed, protection, anti-tamper, VM strength, tooling resistance, and output size are scored on their own and summed, so a tool cannot hide a weak category behind a strong one.
+- **Scores six categories.** Speed, protection, anti-tamper, VM strength, tooling resistance, and variety are scored separately and weighted, so a tool cannot hide a weak category behind a strong one.
 - **Gives every result its own page.** Each obfuscator version has a shareable page with its score, rank, summary and structured data.
 - **Stays current.** Results load from a single data file per benchmark, so a new run updates the site within about a minute, with no redeploy.
 
@@ -46,6 +56,6 @@ This is a **source-available** project, not open source. You may read the code a
 
 ## Contact
 
-[contact@obfuscator.tech](mailto:contact@obfuscator.tech) · [obfuscator.tech](https://obfuscator.tech)
+[contact@obfuscator.tech](mailto:contact@obfuscator.tech) | [obfuscator.tech](https://obfuscator.tech)
 
 Not endorsed by Roblox Corporation or any obfuscator listed. Some links to paid tools are referral links. See the [advertising and affiliate disclosure](https://obfuscator.tech/disclosure).

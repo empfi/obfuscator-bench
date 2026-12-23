@@ -1,3 +1,4 @@
+import { guides } from "@/data/guides";
 import { getBench } from "@/data/bench-source";
 import { entriesFor, entryHref, entryLabel } from "@/data/benchmarks";
 import { CATEGORIES } from "@/data/categories";
@@ -12,6 +13,10 @@ export async function GET() {
     "",
     `Scores are produced with one method for every obfuscator: speed, protection, anti-tamper, VM strength, tooling resistance and variety are scored separately and weighted into one score. Results last updated ${updatedLabel}.`,
     "",
+    "## Comparisons and reviews",
+    `- [Methodology](${SITE.url}/methodology)`,
+    ...guides(all).map(g => `- [${g.title}](${SITE.url}${g.path})`),
+    "",
     "## Benchmarks",
     ...CATEGORIES.map((c) => `- [${c.title}](${SITE.url}/${c.id}): ${c.intro}${c.live ? "" : " (coming soon)"}`),
   ];
@@ -20,7 +25,7 @@ export async function GET() {
     if (!entries.length) continue;
     lines.push("", `## ${c.name} ranking (overall score, highest first)`);
     entries.forEach((e, i) => {
-      const reportNote = e.report ? ` · [Report](${SITE.url}${entryHref(e)}/report)` : "";
+      const reportNote = e.report ? ` | [Report](${SITE.url}${entryHref(e)}/report)` : "";
       lines.push(`${i + 1}. [${entryLabel(e)}](${SITE.url}${entryHref(e)}): ${e.score}/100 (${e.kind})${reportNote}`);
     });
   }

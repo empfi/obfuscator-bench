@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { GuideLinks } from "@/components/bench/GuidePage";
 import { FamilyLogo } from "@/components/bench/FamilyLogo";
 import { ArrowRight } from "@/components/icons";
 import { CategoryGrid } from "@/components/marketing/CategoryGrid";
@@ -15,11 +16,11 @@ import { homeFaq } from "@/data/faq";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Obfuscator Bench: Open Obfuscator Benchmarks for Roblox, Luau & Lua" },
+  title: { absolute: "Roblox Obfuscator Comparisons & Benchmarks | Obfuscator Bench" },
   description: SITE.description,
   alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
-  openGraph: { type: "website", url: "/", title: "Obfuscator Bench: Open Obfuscator Benchmarks", description: SITE.description },
-  twitter: { card: "summary_large_image", title: "Obfuscator Bench: Open Obfuscator Benchmarks", description: SITE.description },
+  openGraph: { type: "website", url: "/", title: "Compare Roblox Obfuscators | Obfuscator Bench", description: SITE.description },
+  twitter: { card: "summary_large_image", title: "Compare Roblox Obfuscators | Obfuscator Bench", description: SITE.description },
 };
 
 const structuredData = {
@@ -55,19 +56,23 @@ export default async function HomePage() {
       <JsonLd data={structuredData} />
       <DiscordEmbed
         path="/"
-        title="Obfuscator Bench: Open Obfuscator Benchmarks"
+        title="Compare Roblox Obfuscators | Obfuscator Bench"
         description={SITE.description}
         imageAlt="Obfuscator Bench"
         buttons={CATEGORIES.map((c) => ({ label: `${c.name} benchmarks`, url: `${SITE.url}/${c.id}` }))}
       />
       <MarketingHero
         art={"BENCH"}
-        title="Open benchmarks for code obfuscators"
-        intro="We run Roblox, Luau and Lua obfuscators through the same test and publish what we find, quotes included. No black box score. You can read how each one got its number."
+        title="Compare Roblox obfuscators"
+        intro="See how Luraph, Centurion, MoonVeil and free alternatives compare on speed and script protection. Read the evidence behind every score."
         actions={[
-          { href: "#benchmarks", label: "Choose a benchmark" },
+          { href: "/roblox", label: "See Roblox rankings" },
         ]}
       />
+
+      <Section title="Head-to-head comparisons" subtitle="Compare two tools or explore one product’s tested versions.">
+        <GuideLinks entries={entries} />
+      </Section>
 
       <Section id="benchmarks" title="Pick a benchmark" subtitle="Start with the platform you write for">
         <CategoryGrid>
@@ -83,7 +88,7 @@ export default async function HomePage() {
                     {top ? (
                       <>
                         <FamilyLogo className="cat-leader-logo" src={logoFor(top)} size={20} name={top.name} color={colorFor(top)} />
-                        <span>Leader: {entryLabel(top)} · {top.score}</span>
+                        <span>Leader: {entryLabel(top)} ({top.score}/100)</span>
                       </>
                     ) : (
                       <span>Coming soon</span>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getBench } from "@/data/bench-source";
-import { entryHref, entryLabel } from "@/data/benchmarks";
+import { guides } from "@/data/guides";
 import { CATEGORIES } from "@/data/categories";
 import { LEGAL_DOCS } from "@/data/legal";
 import { ArrowRight, GithubLogo } from "@/components/icons";
@@ -13,6 +13,8 @@ const COLUMNS = [
     title: "Explore",
     links: [
       { href: "/", label: "Home" },
+      { href: "/methodology", label: "Methodology" },
+      { href: "/updates.xml", label: "Benchmark updates (RSS)" },
       ...CATEGORIES.map((c) => ({ href: `/${c.id}`, label: `${c.name} benchmarks` })),
     ],
   },
@@ -22,7 +24,7 @@ export async function Footer() {
   const { entries } = await getBench();
   const columns = [
     ...COLUMNS,
-    { title: "Obfuscators", links: entries.slice(0, 6).map((e) => ({ href: entryHref(e), label: entryLabel(e) })) },
+    { title: "Obfuscators", links: guides(entries).filter(g => g.kind === "product").map(g => ({ href: g.path, label: g.rows[0].name })) },
     { title: "Legal", links: LEGAL_DOCS.map((d) => ({ href: `/${d.slug}`, label: d.title.replace("Advertising and Affiliate Disclosure", "Disclosure") })) },
   ];
   return (

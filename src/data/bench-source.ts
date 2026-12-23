@@ -1,5 +1,6 @@
+import snapshot from "../../public/bench.json";
 import { cache } from "react";
-import { CDN_BASE, FALLBACK_ENTRIES, FALLBACK_UPDATED, formatUpdated, type BenchmarkEntry, type EntryKind } from "@/data/benchmarks";
+import { CDN_BASE, FALLBACK_UPDATED, formatUpdated, type BenchmarkEntry, type EntryKind } from "@/data/benchmarks";
 import { CATEGORIES, type CategoryId } from "@/data/categories";
 
 export const benchUrl = (category: CategoryId) => `${process.env.BENCH_DATA_BASE ?? CDN_BASE}/${category}/bench.json`;
@@ -53,8 +54,10 @@ interface CategoryBench {
 }
 
 const fallbackFor = (category: CategoryId): CategoryBench => {
-  const entries = FALLBACK_ENTRIES.filter((e) => e.category === category);
-  return entries.length ? { entries, updated: FALLBACK_UPDATED, source: "fallback" } : { entries: [], updated: FALLBACK_UPDATED, source: "none" };
+  const entries = category === "roblox"
+    ? snapshot.entries.map(row => parseEntry(row, category)).filter((e): e is BenchmarkEntry => !!e).sort((a,b) => b.score - a.score)
+    : [];
+  return entries.length ? { entries, updated: snapshot.updated, source: "fallback" } : { entries: [], updated: FALLBACK_UPDATED, source: "none" };
 };
 
 const getCategoryBench = cache(async (category: CategoryId): Promise<CategoryBench> => {

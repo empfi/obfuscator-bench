@@ -25,7 +25,6 @@ export const FALLBACK_UPDATED = "2026-12-06";
 export const formatUpdated = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
-export const FALLBACK_ENTRIES: readonly BenchmarkEntry[] = [];
 
 export const BENCHMARK_FILTERS = ["All", "Paid", "Free", "Open"] as const;
 export type BenchmarkFilter = (typeof BENCHMARK_FILTERS)[number];

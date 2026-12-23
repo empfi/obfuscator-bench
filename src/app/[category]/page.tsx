@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideLinks } from "@/components/bench/GuidePage";
 import { BenchmarkExplorer } from "@/components/bench/BenchmarkExplorer";
 import { MethodBlock } from "@/components/bench/MethodBlock";
 import { CtaBanner, MarketingHero, Section } from "@/components/marketing/MarketingKit";
@@ -46,7 +47,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ...new Set(catEntries.slice(0, 6).map((e) => e.name)),
   ];
   return {
-    title: cat.seoTitle,
+    title: catEntries.length ? cat.seoTitle : `${cat.name} benchmarks coming soon`,
+    ...(catEntries.length ? {} : { robots: { index: false, follow: true } }),
     description,
     keywords,
     alternates: { canonical: `/${cat.id}`, types: { "text/plain": "/llms.txt" } },
@@ -64,7 +66,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
   return (
     <>
-      <JsonLd data={benchmarksStructuredData(bench.entries, when.updated, cat.id, cat.title, cat.intro)} />
+      {entries.length > 0 && <JsonLd data={benchmarksStructuredData(bench.entries, when.updated, cat.id, cat.title, cat.intro)} />}
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: cat.name, path: `/${cat.id}` }])} />
       <DiscordEmbed
         path={`/${cat.id}`}
@@ -102,7 +104,7 @@ export default async function CategoryPage({ params }: PageProps) {
         art={cat.name}
         artColor={PLATFORM_COLORS[cat.id]}
         title={cat.title}
-        intro={cat.intro}
+        intro={entries.length ? describe(cat, bench.entries) : cat.intro}
         actions={
           showsCenturion(`/${cat.id}`) ? [] : [{ href: "/roblox", label: "See the Roblox ranking" }]
         }
@@ -117,6 +119,7 @@ export default async function CategoryPage({ params }: PageProps) {
           </p>
         )}
       </Section>
+      {cat.id === "roblox" && entries.length > 0 && <Section title="Compare Roblox obfuscators"><GuideLinks entries={entries} /></Section>}
       {cat.id === "roblox" && <SponsorCard />}
       <ResultsSummary cat={cat} entries={entries} updated={when.updated} updatedLabel={when.updatedLabel} />
       {cat.id === "roblox" && <MethodBlock reportHref={entries[0]?.report ? `${entryHref(entries[0])}/report` : undefined} />}

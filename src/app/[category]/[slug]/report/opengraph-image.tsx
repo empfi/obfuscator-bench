@@ -29,7 +29,7 @@ export default async function ReportImage({ params }: { params: Promise<{ catego
             <div style={{ display: "flex", fontSize: 28, fontWeight: 700, letterSpacing: 2, color }}>REPORT</div>
             <div style={{ display: "flex", fontSize: 92, fontWeight: 800, lineHeight: 1, letterSpacing: -4 }}>{entry?.name ?? SITE.name}</div>
             <div style={{ display: "flex", fontSize: 38, fontWeight: 500, color: "#929292" }}>
-              {[entry?.version, entry?.kind, report ? `${report.samples.length} samples` : cat?.name].filter(Boolean).join(" · ")}
+              {[entry?.version, entry?.kind, report ? `${report.samples.length} samples` : cat?.name].filter(Boolean).join(" / ")}
             </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, width: 400, height: 400, borderRadius: 40, background: "#111111", border: "1px solid rgba(255,255,255,0.09)" }}>

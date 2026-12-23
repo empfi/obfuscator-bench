@@ -105,7 +105,7 @@ function Chart({ entries, max, onOpen }: ListProps) {
         {entries.map((e, i) => (
           <div key={e.id} className="bm-label" style={vars({ "--i": i })}>
             <button type="button" className="bm-open" tabIndex={-1} aria-hidden="true" onClick={() => onOpen(e)}>
-              {e.name} <small>{[e.version, e.kind].filter(Boolean).join(" · ")}</small>
+              {e.name} <small>{[e.version, e.kind].filter(Boolean).join(" / ")}</small>
             </button>
           </div>
         ))}

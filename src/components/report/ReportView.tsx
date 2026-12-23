@@ -71,7 +71,7 @@ function Quotes({ evidence, onOpen }: { evidence?: Evidence[]; onOpen: Open }) {
           <li key={i}>
             <button type="button" onClick={() => onOpen(e.file, evidence, i)} aria-label={`Open ${e.file} at offset ${at(e)}`}>
               <pre><Lua code={e.quote} /></pre>
-              <small>offset {at(e).toLocaleString("en-US")} · open in file</small>
+              <small>offset {at(e).toLocaleString("en-US")} / open in file</small>
             </button>
           </li>
         ))}
@@ -172,7 +172,7 @@ function ListBody({ id, f, onOpen, file }: { id: string; f: Finding | undefined;
 const shortReason = (r: string) =>
   r
     .replace(/Weighted mean of the measured axes\s*\([^)]*\)/i, "Weighted axes")
-    .replace(/,\s*\+(\d+)\s*because the agent did not recover[^.]*\.?/i, " · +$1 unrecovered")
+    .replace(/,\s*\+(\d+)\s*because the agent did not recover[^.]*\.?/i, ", +$1 unrecovered")
     .replace(/\.\s*$/, "");
 
 function SamplePanel({ sample, onOpen }: { sample: SampleReport; onOpen: Open }) {
@@ -333,7 +333,7 @@ export function ReportView({ report, color }: { report: Report; color: string })
           <span className="rp-jicon"><ClaudeMark size={22} /></span>
           <div>
             <b>Judged by {modelName(report.judge.model)}</b>
-            <p>Every quote verified in the file · <time dateTime={report.createdAt}>{judged}</time></p>
+            <p>Every quote verified in the file on <time dateTime={report.createdAt}>{judged}</time></p>
           </div>
         </div>
       </section>

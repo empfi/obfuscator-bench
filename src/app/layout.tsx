@@ -22,11 +22,12 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const title = `${SITE.name} · ${SITE.tagline}`;
+const title = `${SITE.name} | ${SITE.tagline}`;
 
 export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   metadataBase: new URL(SITE.url),
-  title: { default: title, template: `%s · ${SITE.name}` },
+  title: { default: title, template: `%s | ${SITE.name}` },
   description: SITE.description,
   keywords: [...SITE.keywords],
   applicationName: SITE.name,
@@ -47,6 +48,7 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={jakarta.variable} suppressHydrationWarning>
+      <head><link rel="alternate" type="application/rss+xml" title="Benchmark updates" href="/updates.xml" /></head>
       <body>
         <div className="mk-page">
           <a href="#main" className="skip-link">Skip to content</a>
